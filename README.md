@@ -90,3 +90,14 @@ npm test   # 18/18 unit and adversarial regression tests pass (Node >= 20, 0 dep
 - Start here: [samedaydesk.com/first-use-report](https://samedaydesk.com/first-use-report)
 
 MIT License.
+
+## Live Web API, Remote MCP & Status Badge
+
+- **Live API & 100-Server Scoreboard:** https://storegate-live-api-production.up.railway.app
+- **Remote Streamable-HTTP MCP:** `https://storegate-live-api-production.up.railway.app/mcp`
+- **State of Live SaaS MCP Servers (Dec 2026, 55/100 failed):** [data/STATE-OF-MCP-SERVERS-DEC-2026.md](data/STATE-OF-MCP-SERVERS-DEC-2026.md)
+- **Live SVG README Badge:**
+
+```markdown
+![MCP Store-Gate](https://storegate-live-api-production.up.railway.app/badge?url=https%3A%2F%2Fyour-server.com%2Fmcp)
+```
