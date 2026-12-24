@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/x402-ephemeral-drop",
+  "title": "x402 Ephemeral Drop",
+  "description": "Pay-per-call ($0.001 Base USDC x402) ephemeral artifact upload with SHA-256 and Ed25519 receipts.",
+  "version": "0.1.0",
+  "websiteUrl": "https://x402-ephemeral-drop-production.up.railway.app",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://x402-ephemeral-drop-production.up.railway.app/mcp"
+    }
+  ]
+}
