@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/mcp-client-sim",
+  "description": "Simulate Claude Connectors, ChatGPT Apps, Cursor, Cline, and Registry on any MCP URL.",
+  "version": "1.0.0",
+  "websiteUrl": "https://mcp-client-sim-production.up.railway.app",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-client-sim-plugin",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp-client-sim-production.up.railway.app/mcp"
+    }
+  ]
+}
