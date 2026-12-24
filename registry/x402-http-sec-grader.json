@@ -7,12 +7,12 @@
     "url": "https://github.com/epistemedeus/mcp-store-gate",
     "source": "github"
   },
-  "version": "1.0.0",
-  "websiteUrl": "https://x402-http-sec-grader-production.up.railway.app",
+  "version": "1.0.1",
+  "websiteUrl": "https://security.samedaydesk.com",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://x402-http-sec-grader-production.up.railway.app/mcp"
+      "url": "https://security.samedaydesk.com/mcp"
     }
   ]
 }

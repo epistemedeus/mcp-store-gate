@@ -7,12 +7,12 @@
     "url": "https://github.com/epistemedeus/mcp-store-gate",
     "source": "github"
   },
-  "version": "1.0.0",
-  "websiteUrl": "https://x402-markdown-chunker-production.up.railway.app",
+  "version": "1.0.1",
+  "websiteUrl": "https://chunker.samedaydesk.com",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://x402-markdown-chunker-production.up.railway.app/mcp"
+      "url": "https://chunker.samedaydesk.com/mcp"
     }
   ]
 }
