@@ -10,7 +10,7 @@ npx mcp-store-gate live https://your-server.example.com/mcp
 
 ## Live 1,000-Server Finding
 
-**493 / 1,000 (49.3%) public MCP servers fail store-gate checks, with 11,132 total findings.** Explore the full data in the [live JSON scoreboard API](https://storegate-live-api-production.up.railway.app/api/scoreboard).
+**493 / 1,000 (49.3%) public MCP servers fail store-gate checks, with 11,132 total findings.** Explore the [live JSON scoreboard API](https://storegate-live-api-production.up.railway.app/api/scoreboard), all [493 failing vendor audit reports](https://storegate-live-api-production.up.railway.app/audit), and [37 remediation guides](https://storegate-live-api-production.up.railway.app/guides).
 
 Show your own result with the live SVG badge:
 
