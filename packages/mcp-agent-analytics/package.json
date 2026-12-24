@@ -1,0 +1,40 @@
+{
+  "name": "mcp-agent-analytics",
+  "version": "0.1.0",
+  "description": "Zero-dependency drop-in agentic traffic attribution middleware and CLI for MCP and API servers.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcp-agent-analytics": "./bin/mcp-agent-analytics.mjs"
+  },
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./classifier": "./src/classifier.mjs",
+    "./middleware": "./src/middleware.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "start": "node bin/mcp-agent-analytics.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "analytics",
+    "attribution",
+    "agents",
+    "x402",
+    "middleware"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/epistemedeus/mcp-agent-analytics"
+  }
+}
