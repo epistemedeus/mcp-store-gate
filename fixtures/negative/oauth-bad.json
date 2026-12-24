@@ -1,0 +1,18 @@
+{
+  "endpointUrl": "https://mcp.example.com/v1/mcp",
+  "prm": {
+    "resource": "https://mcp.example.com/v1/mcp/",
+    "authorization_servers": [
+      "https://auth.example.com/"
+    ],
+    "scopes_supported": []
+  },
+  "asMetadata": {
+    "issuer": "https://auth.example.com",
+    "authorization_endpoint": "https://auth.example.com/oauth/authorize",
+    "token_endpoint": "https://auth.example.com/oauth/token",
+    "code_challenge_methods_supported": [
+      "plain"
+    ]
+  }
+}

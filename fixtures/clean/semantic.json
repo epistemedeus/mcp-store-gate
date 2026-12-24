@@ -1,0 +1,48 @@
+{
+  "cases": [
+    {
+      "id": "aapl-cik-ok",
+      "httpStatus": 200,
+      "expected": {
+        "cik": "0000320193",
+        "ticker": "AAPL",
+        "entityName": "Apple",
+        "requiredFields": [
+          "cik",
+          "revenue",
+          "currency"
+        ],
+        "currency": "USD",
+        "unit": "USD",
+        "valuePath": "revenue",
+        "minValue": 100000000000,
+        "maxValue": 900000000000
+      },
+      "actual": {
+        "cik": "0000320193",
+        "ticker": "AAPL",
+        "company_name": "Apple Inc.",
+        "revenue": 391035000000,
+        "currency": "USD",
+        "unit": "USD"
+      }
+    },
+    {
+      "id": "x402-quote-fresh",
+      "httpStatus": 402,
+      "now": "2026-12-24T08:00:00Z",
+      "expected": {
+        "check402Quote": true,
+        "maxQuoteAgeSec": 300,
+        "quoteCurrency": "USDC",
+        "maxQuoteAmount": 1
+      },
+      "actual": {
+        "quoted_at": "2026-12-24T07:58:00Z",
+        "expires_at": "2026-12-24T08:05:00Z",
+        "asset": "USDC",
+        "amount": 0.25
+      }
+    }
+  ]
+}

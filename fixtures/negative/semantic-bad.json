@@ -1,0 +1,67 @@
+{
+  "cases": [
+    {
+      "id": "wrong-cik-msft-instead-of-aapl",
+      "httpStatus": 200,
+      "expected": {
+        "cik": "0000320193",
+        "ticker": "AAPL",
+        "entityName": "Apple"
+      },
+      "actual": {
+        "cik": "0000789019",
+        "ticker": "MSFT",
+        "company_name": "Microsoft Corporation"
+      }
+    },
+    {
+      "id": "renamed-fields-http-200",
+      "httpStatus": 200,
+      "expected": {
+        "requiredFields": [
+          "revenue",
+          "price",
+          "cik"
+        ]
+      },
+      "actual": {
+        "total_revenue_usd": 391035000000,
+        "amount_cents": 4900,
+        "entity_cik": "0000320193"
+      }
+    },
+    {
+      "id": "unit-drift-cents-and-xno",
+      "httpStatus": 200,
+      "expected": {
+        "currency": "USD",
+        "unit": "USD",
+        "valuePath": "amount",
+        "referenceValue": 49,
+        "maxRatio": 2
+      },
+      "actual": {
+        "currency": "USDC",
+        "unit": "cents",
+        "amount": 4900
+      }
+    },
+    {
+      "id": "stale-402-quote",
+      "httpStatus": 402,
+      "now": "2026-12-24T08:30:00Z",
+      "expected": {
+        "check402Quote": true,
+        "maxQuoteAgeSec": 300,
+        "quoteCurrency": "USD",
+        "maxQuoteAmount": 49
+      },
+      "actual": {
+        "quoted_at": "2026-12-24T07:00:00Z",
+        "expires_at": "2026-12-24T07:05:00Z",
+        "currency": "XNO",
+        "amount": 490
+      }
+    }
+  ]
+}

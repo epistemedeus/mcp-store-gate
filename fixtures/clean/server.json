@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.example/sec-filings-mcp",
+  "description": "Read-only SEC filing lookup and payment quote verification server.",
+  "version": "1.2.0",
+  "repository": {
+    "url": "https://github.com/example/sec-filings-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.example.com/v1/mcp"
+    }
+  ]
+}

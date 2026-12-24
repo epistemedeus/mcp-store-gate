@@ -1,0 +1,156 @@
+name: "MCP Store Gate"
+description: "Zero-dependency pre-submission gate for Claude Connectors, ChatGPT Apps, Official MCP Registry, and HTTP-200 silent semantic failures."
+author: "SameDayDesk"
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  path:
+    description: "Path to an MCP manifest file or bundle directory (server.json, oauth.json, tools.json, evals.json, semantic.json)"
+    required: false
+    default: ""
+  url:
+    description: "Optional live MCP server URL for read-only metadata and tools/list inspection"
+    required: false
+    default: ""
+  semantic-spec:
+    description: "Optional path to an HTTP-200 semantic contract JSON file"
+    required: false
+    default: ""
+  strict:
+    description: "Treat warnings as errors (true/false)"
+    required: false
+    default: "false"
+  format:
+    description: "Output report format (text or json)"
+    required: false
+    default: "text"
+  fail-on-warn:
+    description: "Fail the workflow if warnings are emitted (true/false)"
+    required: false
+    default: "false"
+
+outputs:
+  passed:
+    description: "Whether all executed gate checks passed (true or false)"
+    value: ${{ steps.gate.outputs.passed }}
+  errors:
+    description: "Total number of error findings"
+    value: ${{ steps.gate.outputs.errors }}
+  warnings:
+    description: "Total number of warning findings"
+    value: ${{ steps.gate.outputs.warnings }}
+  report-path:
+    description: "Path to the written JSON summary report"
+    value: ${{ steps.gate.outputs.report-path }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run mcp-store-gate
+      id: gate
+      shell: bash
+      env:
+        INPUT_PATH: ${{ inputs.path }}
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_SEMANTIC_SPEC: ${{ inputs.semantic-spec }}
+        INPUT_STRICT: ${{ inputs.strict }}
+        INPUT_FORMAT: ${{ inputs.format }}
+        INPUT_FAIL_ON_WARN: ${{ inputs.fail-on-warn }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        REPORT_DIR="${RUNNER_TEMP:-/tmp}/mcp-store-gate"
+        mkdir -p "$REPORT_DIR"
+        REPORT_PATH="$REPORT_DIR/report.json"
+
+        FLAGS=()
+        if [ "$INPUT_STRICT" = "true" ] || [ "$INPUT_FAIL_ON_WARN" = "true" ]; then
+          FLAGS+=(--fail-on-warn)
+        fi
+
+        TOTAL_ERRORS=0
+        TOTAL_WARNINGS=0
+        OVERALL_EXIT=0
+
+        run_one() {
+          local subcmd="$1"
+          local target="$2"
+          local out_json="$3"
+          set +e
+          node "$ACTION_PATH/bin/mcp-store-gate.mjs" "$subcmd" "$target" --format json --out "$out_json" "${FLAGS[@]}" >/dev/null
+          local rc=$?
+          set -e
+          if [ "$INPUT_FORMAT" = "text" ]; then
+            node --input-type=module -e '
+              import fs from "node:fs";
+              import { pathToFileURL } from "node:url";
+              const { formatTextReport } = await import(pathToFileURL(process.env.ACTION_PATH + "/src/formatters.mjs").href);
+              const r = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+              process.stdout.write(formatTextReport(r));
+            ' "$out_json"
+          else
+            cat "$out_json"
+          fi
+          local errs warns
+          errs=$(node -e "const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log(r.summary.errors);" "$out_json")
+          warns=$(node -e "const r=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')); console.log(r.summary.warnings);" "$out_json")
+          TOTAL_ERRORS=$((TOTAL_ERRORS + errs))
+          TOTAL_WARNINGS=$((TOTAL_WARNINGS + warns))
+          if [ "$rc" -ne 0 ]; then
+            OVERALL_EXIT="$rc"
+          fi
+        }
+
+        RAN=0
+        if [ -n "$INPUT_PATH" ]; then
+          RAN=1
+          run_one check "$INPUT_PATH" "$REPORT_DIR/check.json"
+        fi
+        if [ -n "$INPUT_URL" ]; then
+          RAN=1
+          run_one live "$INPUT_URL" "$REPORT_DIR/live.json"
+        fi
+        if [ -n "$INPUT_SEMANTIC_SPEC" ]; then
+          RAN=1
+          run_one semantic "$INPUT_SEMANTIC_SPEC" "$REPORT_DIR/semantic.json"
+        fi
+
+        if [ "$RAN" -eq 0 ]; then
+          echo "::error::mcp-store-gate requires at least one of 'path', 'url', or 'semantic-spec'."
+          exit 2
+        fi
+
+        node -e '
+          const fs = require("fs");
+          const dir = process.argv[1];
+          const out = process.argv[2];
+          const parts = ["check.json", "live.json", "semantic.json"]
+            .map((f) => dir + "/" + f)
+            .filter((p) => fs.existsSync(p))
+            .map((p) => JSON.parse(fs.readFileSync(p, "utf8")));
+          const combined = {
+            tool: "mcp-store-gate",
+            version: "0.1.0",
+            passed: Number(process.argv[3]) === 0,
+            errors: Number(process.argv[4]),
+            warnings: Number(process.argv[5]),
+            reports: parts,
+          };
+          fs.writeFileSync(out, JSON.stringify(combined, null, 2) + "\n");
+        ' "$REPORT_DIR" "$REPORT_PATH" "$OVERALL_EXIT" "$TOTAL_ERRORS" "$TOTAL_WARNINGS"
+
+        PASSED="false"
+        if [ "$OVERALL_EXIT" -eq 0 ]; then
+          PASSED="true"
+        fi
+
+        if [ -n "${GITHUB_OUTPUT:-}" ]; then
+          echo "passed=$PASSED" >> "$GITHUB_OUTPUT"
+          echo "errors=$TOTAL_ERRORS" >> "$GITHUB_OUTPUT"
+          echo "warnings=$TOTAL_WARNINGS" >> "$GITHUB_OUTPUT"
+          echo "report-path=$REPORT_PATH" >> "$GITHUB_OUTPUT"
+        fi
+
+        exit "$OVERALL_EXIT"

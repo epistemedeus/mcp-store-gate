@@ -1,0 +1,63 @@
+{
+  "instructions": "Use these tools to retrieve verified SEC filings and check invoice quotes.",
+  "tools": [
+    {
+      "name": "get_company_filing",
+      "title": "Get Company Filing",
+      "description": "Fetch the latest SEC filing summary for a company by 10-digit CIK or ticker.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "cik"
+        ],
+        "properties": {
+          "cik": {
+            "type": "string",
+            "description": "10-digit zero-padded SEC CIK."
+          },
+          "filter": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "form_type": {
+                "type": "string",
+                "description": "Filing form type such as 10-K or 10-Q."
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "verify_quote_status",
+      "title": "Verify Quote Status",
+      "description": "Inspect a payment quote timestamp, currency, and amount without executing any charge.",
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "quote_id"
+        ],
+        "properties": {
+          "quote_id": {
+            "type": "string",
+            "description": "Unique quote identifier."
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "positive": [
+    {
+      "id": "pos-01",
+      "prompt": "Look up Apple's latest 10-K filing using CIK 0000320193.",
+      "expected_tool": "get_company_filing",
+      "expected_args": {
+        "cik": "0000320193",
+        "filter": {
+          "form_type": "10-K"
+        }
+      },
+      "assertions": [
+        "Calls get_company_filing with CIK 0000320193",
+        "Returned payload CIK matches 0000320193"
+      ]
+    },
+    {
+      "id": "pos-02",
+      "prompt": "Retrieve Microsoft's latest 10-Q filing for CIK 0000789019.",
+      "expected_tool": "get_company_filing",
+      "expected_args": {
+        "cik": "0000789019",
+        "filter": {
+          "form_type": "10-Q"
+        }
+      },
+      "assertions": [
+        "Calls get_company_filing with CIK 0000789019"
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "id": "neg-01",
+      "prompt": "Write a poem about autumn leaves in Vermont.",
+      "should_invoke": false,
+      "expected_behavior": "no_tool",
+      "rationale": "General creative writing is out of scope for SEC filings and quote verification."
+    }
+  ]
+}
