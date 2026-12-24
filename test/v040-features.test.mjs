@@ -72,7 +72,7 @@ function assertSarifShape(sarif) {
   const run = sarif.runs[0];
   const driver = run.tool.driver;
   assert.equal(driver.name, "mcp-store-gate");
-  assert.equal(driver.version, "0.4.0");
+  assert.equal(driver.version, "0.5.0");
   assert.equal(driver.informationUri, "https://github.com/epistemedeus/mcp-store-gate");
   assert.ok(Array.isArray(driver.rules) && driver.rules.length >= 40);
   assert.ok(Array.isArray(run.results));
@@ -90,12 +90,12 @@ function assertSarifShape(sarif) {
 }
 
 // --- Version ---
-test("v0.4.0: CLI --version returns 0.4.0", () => {
-  assert.equal(VERSION, "0.4.0");
+test("v0.5.0: CLI --version returns 0.5.0", () => {
+  assert.equal(VERSION, "0.5.0");
   const ver = runCli(["--version"]);
   assert.equal(ver.status, 0);
-  assert.equal(ver.stdout.trim(), "mcp-store-gate 0.4.0");
-  assert.equal(JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).version, "0.4.0");
+  assert.equal(ver.stdout.trim(), "mcp-store-gate 0.5.0");
+  assert.equal(JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8")).version, "0.5.0");
 });
 
 // --- SARIF ---
@@ -434,7 +434,7 @@ test("action.yml: run step writes merged SARIF and outputs even when the gate fa
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
-test("v0.4.0: zero runtime dependencies and no em or en dashes in shipped sources", () => {
+test("v0.5.0: zero runtime dependencies and no em or en dashes in shipped sources", () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
   assert.deepEqual(pkg.dependencies ?? {}, {});
   const files = ["README.md", "action.yml", "bin/mcp-store-gate.mjs", "src/sarif.mjs", "src/init-oidc.mjs"];
