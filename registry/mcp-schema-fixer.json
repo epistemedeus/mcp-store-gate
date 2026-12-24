@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/mcp-schema-fixer",
+  "title": "MCP Schema Fixer",
+  "description": "Auto-repairs MCP tools/list schemas, annotations, OAuth 2.1 PRM trailing slashes, and prompt-steering hazards with unified diffs.",
+  "version": "1.0.0",
+  "websiteUrl": "https://mcp-schema-fixer-production.up.railway.app",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp-schema-fixer-production.up.railway.app/mcp"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/mcp-load-bench",
+  "title": "MCP Load Bench",
+  "description": "Benchmarks remote MCP servers for initialize, tools/list, and tools/call p50/p95/p99 latency, SSE stability, and A-F performance grades.",
+  "version": "0.1.0",
+  "websiteUrl": "https://mcp-load-bench-production.up.railway.app",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp-load-bench-production.up.railway.app/mcp"
+    }
+  ]
+}
