@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { VERSION } from "./version.mjs";
 import { checkServerJson } from "./rules/server-json.mjs";
 import { checkOAuthMetadata } from "./rules/oauth.mjs";
 import { checkToolsManifest } from "./rules/tools.mjs";
@@ -8,6 +9,18 @@ import { checkSemanticSpec, checkSemanticCase, normalizeCik } from "./rules/sema
 import { probeLiveServer, parseResourceMetadataUrl, parseSseJson } from "./live.mjs";
 import { summarizeFindings, makeFinding, SEVERITY, EXIT_CODES } from "./types.mjs";
 import { formatTextReport, formatJsonReport, formatGithubAnnotations } from "./formatters.mjs";
+import {
+  generateRemediationPatches,
+  formatRemediationPatches,
+  addAdditionalPropertiesFalse,
+  neutralizeToolDescription,
+  buildUnifiedDiff,
+} from "./patch.mjs";
+import {
+  evaluateClientMatrix,
+  formatClientMatrix,
+  CLIENT_PROFILES,
+} from "./matrix.mjs";
 
 function readJsonFile(filePath) {
   const raw = fs.readFileSync(filePath, "utf8");
@@ -16,6 +29,7 @@ function readJsonFile(filePath) {
 
 export function checkBundlePath(targetPath, { failOnWarn = false, requiredScopes = [] } = {}) {
   const findings = [];
+  const context = {};
   const stat = fs.statSync(targetPath);
 
   if (stat.isFile()) {
@@ -32,47 +46,61 @@ export function checkBundlePath(targetPath, { failOnWarn = false, requiredScopes
         path: targetPath,
         message: `Invalid JSON in '${targetPath}': ${err.message}`,
       }));
-      return { findings, summary: summarizeFindings(findings, { failOnWarn }) };
+      return { findings, summary: summarizeFindings(findings, { failOnWarn }), context };
     }
 
     if (base.includes("server")) {
+      context.serverJson = data;
       findings.push(...checkServerJson(raw, { filePath: targetPath }));
     } else if (base.includes("oauth")) {
+      context.oauth = data;
       findings.push(...checkOAuthMetadata(data, { filePath: targetPath, requiredScopes }));
     } else if (base.includes("tool")) {
+      context.tools = Array.isArray(data) ? data : (Array.isArray(data?.tools) ? data.tools : []);
       findings.push(...checkToolsManifest(data, { filePath: targetPath }));
     } else if (base.includes("eval") || base.includes("scaffold")) {
       findings.push(...checkEvalScaffold(data, { filePath: targetPath }));
     } else if (base.includes("semantic") || base.includes("response")) {
       findings.push(...checkSemanticSpec(data, { filePath: targetPath }));
     } else {
-      // Auto-detect by shape
       if (data.prm || data.asMetadata || data.authorization_servers) {
-        findings.push(...checkOAuthMetadata(data.prm || data.asMetadata ? data : { prm: data }, { filePath: targetPath, requiredScopes }));
+        context.oauth = data.prm || data.asMetadata ? data : { prm: data };
+        findings.push(...checkOAuthMetadata(context.oauth, { filePath: targetPath, requiredScopes }));
       } else if (Array.isArray(data) || Array.isArray(data.tools)) {
+        context.tools = Array.isArray(data) ? data : data.tools;
         findings.push(...checkToolsManifest(data, { filePath: targetPath }));
-      } else if (Array.isArray(data.positive) || Array.isArray(data.negative)) {
+      } else if (data.positive || data.negative) {
         findings.push(...checkEvalScaffold(data, { filePath: targetPath }));
-      } else if (Array.isArray(data.cases) && data.cases[0]?.actual !== undefined) {
+      } else if (data.cases || data.expected) {
         findings.push(...checkSemanticSpec(data, { filePath: targetPath }));
       } else {
+        context.serverJson = data;
         findings.push(...checkServerJson(raw, { filePath: targetPath }));
       }
     }
-
-    return { findings, summary: summarizeFindings(findings, { failOnWarn }) };
+    return { findings, summary: summarizeFindings(findings, { failOnWarn }), context };
   }
 
-  // Directory bundle check
+  let checkedAny = false;
   let loadedTools = null;
   let loadedOAuth = null;
-  let checkedAny = false;
 
   const serverFile = path.join(targetPath, "server.json");
   if (fs.existsSync(serverFile)) {
     checkedAny = true;
-    const raw = fs.readFileSync(serverFile, "utf8");
-    findings.push(...checkServerJson(raw, { filePath: serverFile }));
+    try {
+      const { raw, data } = readJsonFile(serverFile);
+      context.serverJson = data;
+      findings.push(...checkServerJson(raw, { filePath: serverFile }));
+    } catch (err) {
+      findings.push(makeFinding({
+        ruleId: "REG-001",
+        severity: SEVERITY.ERROR,
+        category: "registry",
+        path: serverFile,
+        message: `Invalid JSON in server.json: ${err.message}`,
+      }));
+    }
   }
 
   const oauthFile = path.join(targetPath, "oauth.json");
@@ -81,9 +109,16 @@ export function checkBundlePath(targetPath, { failOnWarn = false, requiredScopes
     try {
       const { data } = readJsonFile(oauthFile);
       loadedOAuth = data;
+      context.oauth = data;
       findings.push(...checkOAuthMetadata(data, { filePath: oauthFile, requiredScopes }));
     } catch (err) {
-      findings.push(makeFinding({ ruleId: "OAUTH-001", severity: SEVERITY.ERROR, category: "oauth", path: oauthFile, message: `Invalid JSON: ${err.message}` }));
+      findings.push(makeFinding({
+        ruleId: "OAUTH-001",
+        severity: SEVERITY.ERROR,
+        category: "oauth",
+        path: oauthFile,
+        message: `Invalid JSON in oauth.json: ${err.message}`,
+      }));
     }
   }
 
@@ -93,42 +128,53 @@ export function checkBundlePath(targetPath, { failOnWarn = false, requiredScopes
     try {
       const { data } = readJsonFile(toolsFile);
       loadedTools = Array.isArray(data) ? data : (Array.isArray(data?.tools) ? data.tools : null);
+      context.tools = loadedTools;
       findings.push(...checkToolsManifest(data, { filePath: toolsFile }));
     } catch (err) {
-      findings.push(makeFinding({ ruleId: "TOOL-SCHEMA-002", severity: SEVERITY.ERROR, category: "schema", path: toolsFile, message: `Invalid JSON: ${err.message}` }));
+      findings.push(makeFinding({
+        ruleId: "TOOL-SCHEMA-002",
+        severity: SEVERITY.ERROR,
+        category: "schema",
+        path: toolsFile,
+        message: `Invalid JSON in tools.json: ${err.message}`,
+      }));
     }
   }
 
-  for (const evalName of ["evals.json", "scaffold.json"]) {
-    const evalFile = path.join(targetPath, evalName);
-    if (fs.existsSync(evalFile)) {
-      checkedAny = true;
-      try {
-        const { data } = readJsonFile(evalFile);
-        findings.push(...checkEvalScaffold(data, { filePath: evalFile, tools: loadedTools }));
-      } catch (err) {
-        findings.push(makeFinding({ ruleId: "EVAL-001", severity: SEVERITY.ERROR, category: "eval-scaffold", path: evalFile, message: `Invalid JSON: ${err.message}` }));
-      }
-      break;
+  const evalFile = path.join(targetPath, "evals.json");
+  if (fs.existsSync(evalFile)) {
+    checkedAny = true;
+    try {
+      const { data } = readJsonFile(evalFile);
+      findings.push(...checkEvalScaffold(data, { filePath: evalFile }));
+    } catch (err) {
+      findings.push(makeFinding({
+        ruleId: "EVAL-001",
+        severity: SEVERITY.ERROR,
+        category: "eval-scaffold",
+        path: evalFile,
+        message: `Invalid JSON in evals.json: ${err.message}`,
+      }));
     }
   }
 
-  for (const semName of ["semantic.json", "responses.json"]) {
-    const semFile = path.join(targetPath, semName);
-    if (fs.existsSync(semFile)) {
-      checkedAny = true;
-      try {
-        const { data } = readJsonFile(semFile);
-        findings.push(...checkSemanticSpec(data, { filePath: semFile }));
-      } catch (err) {
-        findings.push(makeFinding({ ruleId: "SEM-000", severity: SEVERITY.ERROR, category: "semantic", path: semFile, message: `Invalid JSON: ${err.message}` }));
-      }
-      break;
+  const semanticFile = path.join(targetPath, "semantic.json");
+  if (fs.existsSync(semanticFile)) {
+    checkedAny = true;
+    try {
+      const { data } = readJsonFile(semanticFile);
+      findings.push(...checkSemanticSpec(data, { filePath: semanticFile }));
+    } catch (err) {
+      findings.push(makeFinding({
+        ruleId: "SEM-000",
+        severity: SEVERITY.ERROR,
+        category: "semantic",
+        path: semanticFile,
+        message: `Invalid JSON in semantic.json: ${err.message}`,
+      }));
     }
   }
 
-
-  // Cross-check: if tools.json declares mutating/non-read-only tools and oauth.json declares scopes_supported without any write scope, flag OAUTH-003
   if (loadedTools && loadedOAuth) {
     const hasMutatingTool = loadedTools.some((t) => t?.annotations?.readOnlyHint === false || t?.annotations?.destructiveHint === true);
     if (hasMutatingTool) {
@@ -160,10 +206,11 @@ export function checkBundlePath(targetPath, { failOnWarn = false, requiredScopes
     }));
   }
 
-  return { findings, summary: summarizeFindings(findings, { failOnWarn }) };
+  return { findings, summary: summarizeFindings(findings, { failOnWarn }), context };
 }
 
 export {
+  VERSION,
   checkServerJson,
   checkOAuthMetadata,
   checkToolsManifest,
@@ -179,6 +226,14 @@ export {
   formatTextReport,
   formatJsonReport,
   formatGithubAnnotations,
+  generateRemediationPatches,
+  formatRemediationPatches,
+  addAdditionalPropertiesFalse,
+  neutralizeToolDescription,
+  buildUnifiedDiff,
+  evaluateClientMatrix,
+  formatClientMatrix,
+  CLIENT_PROFILES,
   SEVERITY,
   EXIT_CODES,
 };

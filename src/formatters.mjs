@@ -1,4 +1,5 @@
 import { SEVERITY } from "./types.mjs";
+import { VERSION } from "./version.mjs";
 
 export function formatTextReport({ findings, summary, target = "" }) {
   const lines = [];
@@ -20,7 +21,7 @@ export function formatTextReport({ findings, summary, target = "" }) {
 export function formatJsonReport({ findings, summary, target = "", observations = undefined }) {
   const payload = {
     tool: "mcp-store-gate",
-    version: "0.1.0",
+    version: VERSION,
     target,
     summary,
     findings,

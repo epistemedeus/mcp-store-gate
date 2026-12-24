@@ -2,6 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
+  VERSION,
   checkBundlePath,
   checkSemanticSpec,
   generateEvalScaffold,
@@ -10,29 +11,36 @@ import {
   formatTextReport,
   formatJsonReport,
   formatGithubAnnotations,
+  generateRemediationPatches,
+  formatRemediationPatches,
+  evaluateClientMatrix,
+  formatClientMatrix,
   EXIT_CODES,
 } from "../src/index.mjs";
 
-const HELP = `mcp-store-gate v0.1.0
+const HELP = `mcp-store-gate v${VERSION}
 Zero-dependency pre-submission gate for Claude Connectors, ChatGPT Apps,
-Official MCP Registry, and HTTP-200 silent semantic failures.
+Official MCP Registry, Cursor, Cline, and HTTP-200 silent semantic failures.
 
 Usage:
   mcp-store-gate check <path> [--format text|json] [--fail-on-warn] [--out <file>]
   mcp-store-gate live <url> [--format text|json] [--timeout <ms>] [--no-mcp] [--fail-on-warn] [--out <file>]
+  mcp-store-gate patch <url-or-file> [--format markdown|json|diff] [--timeout <ms>] [--no-mcp] [--out <file>]
+  mcp-store-gate matrix <url-or-file> [--format text|markdown|json] [--timeout <ms>] [--no-mcp] [--fail-on-warn] [--out <file>]
   mcp-store-gate semantic <spec.json> [--format text|json] [--fail-on-warn] [--out <file>]
   mcp-store-gate scaffold <tools.json> [--server <name>] [--out <file>]
 
 Options:
-  --format <text|json>    Output format (default: text)
+  --format <fmt>          Output format (check/live/semantic: text|json; patch: markdown|json|diff; matrix: text|markdown|json)
   --fail-on-warn          Exit 1 when warnings are present (also enabled by --strict)
   --strict                Alias for --fail-on-warn
-  --out <file>            Write report or generated scaffold to a file
+  --out <file>            Write output to a file
   --timeout <ms>          HTTP timeout for live probe (default: 8000)
   --no-mcp                Skip read-only JSON-RPC initialize + tools/list during live probe
   --server <name>         Server name for generated scaffold
   --required-scope <s>    Require a scope in OAuth scopes_supported (repeatable)
   --github-annotations    Emit GitHub Actions ::error::/::warning:: lines
+  -v, --version           Show version number
   -h, --help              Show this help message
 
 Exit codes:
@@ -44,7 +52,7 @@ Exit codes:
 function parseArgs(argv) {
   const args = [];
   const flags = {
-    format: "text",
+    format: null,
     failOnWarn: false,
     out: null,
     timeout: 8000,
@@ -53,12 +61,15 @@ function parseArgs(argv) {
     requiredScopes: [],
     githubAnnotations: process.env.GITHUB_ACTIONS === "true",
     help: false,
+    version: false,
   };
 
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "-h" || a === "--help") {
       flags.help = true;
+    } else if (a === "-v" || a === "--version") {
+      flags.version = true;
     } else if (a === "--fail-on-warn" || a === "--strict") {
       flags.failOnWarn = true;
     } else if (a === "--no-mcp") {
@@ -92,34 +103,59 @@ function parseArgs(argv) {
     }
   }
 
-  if (flags.format !== "text" && flags.format !== "json") {
-    return { error: `Unsupported --format '${flags.format}' (expected 'text' or 'json')` };
-  }
   if (!Number.isFinite(flags.timeout) || flags.timeout <= 0) {
-    return { error: `Invalid --timeout value` };
+    return { error: "Invalid --timeout value" };
   }
 
   return { args, flags };
 }
 
+function writeOut(output, outPath) {
+  if (outPath) {
+    fs.mkdirSync(path.dirname(path.resolve(outPath)), { recursive: true });
+    fs.writeFileSync(outPath, output, "utf8");
+  }
+  process.stdout.write(output);
+}
+
 function emitReport({ findings, summary, target, observations, flags }) {
-  const output = flags.format === "json"
+  const fmt = flags.format || "text";
+  const output = fmt === "json"
     ? formatJsonReport({ findings, summary, target, observations })
     : formatTextReport({ findings, summary, target });
 
-  if (flags.out) {
-    fs.mkdirSync(path.dirname(path.resolve(flags.out)), { recursive: true });
-    fs.writeFileSync(flags.out, output, "utf8");
-  }
-  process.stdout.write(output);
+  writeOut(output, flags.out);
 
-  if (flags.githubAnnotations && flags.format !== "json") {
+  if (flags.githubAnnotations && fmt !== "json") {
     const ann = formatGithubAnnotations(findings);
     if (ann) process.stdout.write(ann);
-  } else if (flags.githubAnnotations && flags.format === "json") {
+  } else if (flags.githubAnnotations && fmt === "json") {
     const ann = formatGithubAnnotations(findings);
     if (ann) process.stderr.write(ann);
   }
+}
+
+function isHttpUrl(value) {
+  return typeof value === "string" && /^https?:\/\//i.test(value);
+}
+
+async function resolveTargetReport(target, flags) {
+  if (isHttpUrl(target)) {
+    const { findings, observations } = await probeLiveServer(target, {
+      timeoutMs: flags.timeout,
+      probeMcp: !flags.noMcp,
+    });
+    const summary = summarizeFindings(findings, { failOnWarn: flags.failOnWarn });
+    return { target, findings, summary, observations };
+  }
+  if (!fs.existsSync(target)) {
+    return { error: `path not found: ${target}` };
+  }
+  const { findings, summary, context } = checkBundlePath(target, {
+    failOnWarn: flags.failOnWarn,
+    requiredScopes: flags.requiredScopes,
+  });
+  return { target, findings, summary, context };
 }
 
 async function main() {
@@ -130,6 +166,10 @@ async function main() {
   }
 
   const { args, flags } = parsed;
+  if (flags.version) {
+    process.stdout.write(`mcp-store-gate ${VERSION}\n`);
+    process.exit(EXIT_CODES.PASS);
+  }
   if (flags.help || args.length === 0) {
     process.stdout.write(HELP);
     process.exit(args.length === 0 && !flags.help ? EXIT_CODES.USAGE_ERROR : EXIT_CODES.PASS);
@@ -138,6 +178,11 @@ async function main() {
   const [cmd, target] = args;
 
   if (cmd === "check") {
+    const fmt = flags.format || "text";
+    if (fmt !== "text" && fmt !== "json") {
+      process.stderr.write(`Error: Unsupported --format '${fmt}' for 'check' (expected 'text' or 'json')\n`);
+      process.exit(EXIT_CODES.USAGE_ERROR);
+    }
     if (!target) {
       process.stderr.write("Error: 'check' requires a file or directory path.\n");
       process.exit(EXIT_CODES.USAGE_ERROR);
@@ -147,13 +192,18 @@ async function main() {
       process.exit(EXIT_CODES.USAGE_ERROR);
     }
     const { findings, summary } = checkBundlePath(target, { failOnWarn: flags.failOnWarn, requiredScopes: flags.requiredScopes });
-    emitReport({ findings, summary, target, flags });
+    emitReport({ findings, summary, target, flags: { ...flags, format: fmt } });
     process.exit(summary.exitCode);
   }
 
   if (cmd === "semantic") {
+    const fmt = flags.format || "text";
+    if (fmt !== "text" && fmt !== "json") {
+      process.stderr.write(`Error: Unsupported --format '${fmt}' for 'semantic' (expected 'text' or 'json')\n`);
+      process.exit(EXIT_CODES.USAGE_ERROR);
+    }
     if (!target) {
-      process.stderr.write("Error: 'semantic' requires a semantic spec JSON file path.\n");
+      process.stderr.write("Error: 'semantic' requires a semantic spec JSON file.\n");
       process.exit(EXIT_CODES.USAGE_ERROR);
     }
     if (!fs.existsSync(target)) {
@@ -169,11 +219,16 @@ async function main() {
     }
     const findings = checkSemanticSpec(spec, { filePath: target });
     const summary = summarizeFindings(findings, { failOnWarn: flags.failOnWarn });
-    emitReport({ findings, summary, target, flags });
+    emitReport({ findings, summary, target, flags: { ...flags, format: fmt } });
     process.exit(summary.exitCode);
   }
 
   if (cmd === "live") {
+    const fmt = flags.format || "text";
+    if (fmt !== "text" && fmt !== "json") {
+      process.stderr.write(`Error: Unsupported --format '${fmt}' for 'live' (expected 'text' or 'json')\n`);
+      process.exit(EXIT_CODES.USAGE_ERROR);
+    }
     if (!target) {
       process.stderr.write("Error: 'live' requires an MCP server URL.\n");
       process.exit(EXIT_CODES.USAGE_ERROR);
@@ -183,8 +238,52 @@ async function main() {
       probeMcp: !flags.noMcp,
     });
     const summary = summarizeFindings(findings, { failOnWarn: flags.failOnWarn });
-    emitReport({ findings, summary, target, observations, flags });
+    emitReport({ findings, summary, target, observations, flags: { ...flags, format: fmt } });
     process.exit(summary.exitCode);
+  }
+
+  if (cmd === "patch") {
+    const fmt = flags.format || "markdown";
+    if (fmt !== "markdown" && fmt !== "json" && fmt !== "diff") {
+      process.stderr.write(`Error: Unsupported --format '${fmt}' for 'patch' (expected 'markdown', 'json', or 'diff')\n`);
+      process.exit(EXIT_CODES.USAGE_ERROR);
+    }
+    if (!target) {
+      process.stderr.write("Error: 'patch' requires an MCP server URL or local file/directory path.\n");
+      process.exit(EXIT_CODES.USAGE_ERROR);
+    }
+    const report = await resolveTargetReport(target, flags);
+    if (report.error) {
+      process.stderr.write(`Error: ${report.error}\n`);
+      process.exit(EXIT_CODES.USAGE_ERROR);
+    }
+    const patchResult = generateRemediationPatches(report, {
+      endpointUrl: isHttpUrl(target) ? target : report.context?.oauth?.endpointUrl,
+    });
+    const output = formatRemediationPatches(patchResult, fmt);
+    writeOut(output, flags.out);
+    process.exit(EXIT_CODES.PASS);
+  }
+
+  if (cmd === "matrix") {
+    const fmt = flags.format || "text";
+    if (fmt !== "text" && fmt !== "markdown" && fmt !== "json") {
+      process.stderr.write(`Error: Unsupported --format '${fmt}' for 'matrix' (expected 'text', 'markdown', or 'json')\n`);
+      process.exit(EXIT_CODES.USAGE_ERROR);
+    }
+    if (!target) {
+      process.stderr.write("Error: 'matrix' requires an MCP server URL or local file/directory path.\n");
+      process.exit(EXIT_CODES.USAGE_ERROR);
+    }
+    const report = await resolveTargetReport(target, flags);
+    if (report.error) {
+      process.stderr.write(`Error: ${report.error}\n`);
+      process.exit(EXIT_CODES.USAGE_ERROR);
+    }
+    const matrixResult = evaluateClientMatrix(report, { failOnWarn: flags.failOnWarn });
+    const output = formatClientMatrix(matrixResult, fmt);
+    writeOut(output, flags.out);
+    process.exit(matrixResult.summary.exitCode);
   }
 
   if (cmd === "scaffold") {
@@ -205,11 +304,7 @@ async function main() {
     }
     const scaffold = generateEvalScaffold(toolsData, { serverName: flags.server });
     const jsonOut = JSON.stringify(scaffold, null, 2) + "\n";
-    if (flags.out) {
-      fs.mkdirSync(path.dirname(path.resolve(flags.out)), { recursive: true });
-      fs.writeFileSync(flags.out, jsonOut, "utf8");
-    }
-    process.stdout.write(jsonOut);
+    writeOut(jsonOut, flags.out);
     process.exit(EXIT_CODES.PASS);
   }
 

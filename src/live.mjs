@@ -3,7 +3,9 @@ import { checkOAuthMetadata } from "./rules/oauth.mjs";
 import { checkServerJson } from "./rules/server-json.mjs";
 import { checkToolsManifest } from "./rules/tools.mjs";
 
-const USER_AGENT = "mcp-store-gate/0.1.0 (read-only)";
+import { VERSION } from "./version.mjs";
+
+const USER_AGENT = `mcp-store-gate/${VERSION} (read-only)`;
 
 export function parseResourceMetadataUrl(wwwAuthenticate) {
   if (typeof wwwAuthenticate !== "string" || wwwAuthenticate.trim().length === 0) return null;
@@ -94,7 +96,7 @@ async function probeMcpEndpoint(mcpUrl, { timeoutMs, observations, findings }) {
     params: {
       protocolVersion: "2025-06-18",
       capabilities: {},
-      clientInfo: { name: "mcp-store-gate", version: "0.1.0" },
+      clientInfo: { name: "mcp-store-gate", version: VERSION },
     },
   });
   const initRes = await fetchJsonSafe(mcpUrl, {
@@ -266,6 +268,8 @@ export async function probeLiveServer(targetUrl, { timeoutMs = 8000, probeMcp = 
   }
 
   if (prm || asMeta) {
+    observations.prm = prm;
+    observations.asMetadata = asMeta;
     findings.push(...checkOAuthMetadata({ prm, asMetadata: asMeta, endpointUrl: targetUrl }, { filePath: prmUrlHit || asUrlHit || targetUrl }));
   } else {
     findings.push(makeFinding({
