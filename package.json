@@ -1,20 +1,54 @@
 {
   "name": "mcp-store-gate",
-  "version": "0.6.0",
-  "description": "Zero-dependency pre-submission gate for Claude Connectors, ChatGPT Apps, Official MCP Registry, and HTTP-200 silent semantic failures.",
+  "version": "1.0.0",
+  "description": "Zero-dependency pre-submission gate for Claude Connectors, ChatGPT Apps, the Official MCP Registry, Cursor, Cline, and HTTP-200 silent semantic failures. CLI, library, and GitHub Action with SARIF 2.1.0 output.",
   "type": "module",
   "license": "MIT",
+  "author": "Epistemedeus / Pilot",
   "engines": {
-    "node": ">=20.0.0"
+    "node": ">=22"
   },
   "bin": {
-    "mcp-store-gate": "./bin/mcp-store-gate.mjs"
+    "mcp-store-gate": "bin/mcp-store-gate.mjs"
   },
+  "main": "./src/index.mjs",
   "exports": {
-    ".": "./src/index.mjs"
+    ".": "./src/index.mjs",
+    "./patch": "./src/patch.mjs",
+    "./sarif": "./src/sarif.mjs",
+    "./init-oidc": "./src/init-oidc.mjs",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "action.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "chatgpt",
+    "oauth",
+    "sarif",
+    "github-action",
+    "linter",
+    "security",
+    "oidc",
+    "mcp-registry"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/epistemedeus/mcp-store-gate.git"
+  },
+  "homepage": "https://storegate-live-api-production.up.railway.app",
+  "bugs": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate/issues"
   },
   "scripts": {
-    "test": "node --test test/store-gate.test.mjs"
+    "test": "node --test test/*.test.mjs"
   },
   "dependencies": {}
 }

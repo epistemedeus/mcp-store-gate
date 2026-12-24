@@ -3,7 +3,7 @@ description: "Zero-dependency pre-submission gate for Claude Connectors, ChatGPT
 author: "SameDayDesk"
 branding:
   icon: "shield"
-  color: "blue"
+  color: "green"
 
 inputs:
   path:
@@ -144,7 +144,7 @@ runs:
             .map((p) => JSON.parse(fs.readFileSync(p, "utf8")));
           const combined = {
             tool: "mcp-store-gate",
-            version: parts[0]?.version || "0.4.0",
+            version: parts[0]?.version || "1.0.0",
             passed: Number(process.argv[3]) === 0,
             errors: Number(process.argv[4]),
             warnings: Number(process.argv[5]),

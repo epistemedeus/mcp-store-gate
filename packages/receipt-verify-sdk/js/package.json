@@ -1,0 +1,14 @@
+{
+  "name": "@pilot/receipt-verify",
+  "version": "1.0.0",
+  "description": "Verify Ed25519 JWS receipts from Agent Receipt Oracle, Agent Delivery Escrow, and Agent Webhook Verifier using their published JWKS.",
+  "type": "module",
+  "engines": { "node": ">=22.0.0" },
+  "main": "./src/index.mjs",
+  "exports": { ".": "./src/index.mjs" },
+  "files": ["src", "README.md"],
+  "scripts": { "test": "node --test test/sdk.test.mjs" },
+  "keywords": ["ed25519", "jws", "jwks", "receipts", "verification"],
+  "license": "MIT",
+  "dependencies": {}
+}

@@ -78,16 +78,16 @@ function makeReadOnlyTool(name, title, description) {
 }
 
 // --- Version ---
-test("v0.6.0: CLI --version and JSON report expose version 0.6.0", () => {
-  assert.equal(VERSION, "0.6.0");
+test("v1.0.0: CLI --version and JSON report expose version 1.0.0", () => {
+  assert.equal(VERSION, "1.0.0");
   const ver = runCli(["--version"]);
   assert.equal(ver.status, 0);
-  assert.equal(ver.stdout.trim(), "mcp-store-gate 0.6.0");
+  assert.equal(ver.stdout.trim(), "mcp-store-gate 1.0.0");
 
   const checkJson = runCli(["check", CLEAN_DIR, "--format", "json"]);
   assert.equal(checkJson.status, 0);
   const parsed = JSON.parse(checkJson.stdout);
-  assert.equal(parsed.version, "0.6.0");
+  assert.equal(parsed.version, "1.0.0");
 });
 
 // --- TOOL-ANN-002 false-positive regressions (read-only tools MUST pass) ---
@@ -184,7 +184,7 @@ test("generateRemediationPatches generates RFC 9728 PRM & RFC 8414 AS patches fo
     { target: badOAuth.endpointUrl, findings, context: { oauth: badOAuth } },
     { endpointUrl: badOAuth.endpointUrl }
   );
-  assert.equal(result.version, "0.6.0");
+  assert.equal(result.version, "1.0.0");
   assert.ok(result.patchCount >= 3);
   const prmPatch = result.patches.find((p) => p.ruleId === "OAUTH-002");
   assert.ok(prmPatch, "Expected OAUTH-002 patch");

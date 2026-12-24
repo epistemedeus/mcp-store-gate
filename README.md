@@ -1,103 +1,138 @@
 # mcp-store-gate
 
-Zero-dependency CLI and GitHub Action to pass **Claude Connectors**, **ChatGPT Apps**, and **Official MCP Registry** review on the first try, and catch **HTTP 200 silent semantic failures** before they ship.
+Zero-dependency Node.js 22 CLI, library, and GitHub Action that checks an MCP server against the Claude Connectors, ChatGPT Apps, Official MCP Registry, Cursor, and Cline submission gates, and catches HTTP-200 silent semantic failures, before review.
 
-- **Result:** Instant pass/fail JSON, text, or GitHub PR annotation report with exact rule IDs and fix hints.
-- **What arrives:** Live OAuth 2.1 PRM/AS/DCR audit, tool schema and annotation checks, ChatGPT 5-positive/3-negative test scaffold, and HTTP-200 entity/unit/field semantic checks.
-- **Price:** Free MIT open source CLI & GitHub Action. Need a done-for-you **$49 USD** audit report or **$490 USD** Fix-to-Pass Conformance Pack? Request at [samedaydesk.com/first-use-report](https://samedaydesk.com/first-use-report).
-- **Next action:** Run one command against your live MCP server below.
-
-## 1-Line Quickstart
+## Quick Start
 
 ```bash
-# Audit any live public remote MCP endpoint (read-only)
-npx --yes github:epistemedeus/mcp-store-gate live https://your-server.com/mcp
-
-# Audit a local bundle (server.json, oauth.json, tools.json, evals.json, semantic.json)
-npx --yes github:epistemedeus/mcp-store-gate check ./fixtures/clean
-
-# Generate ChatGPT Apps 5-positive / 3-negative evaluation scaffold
-npx --yes github:epistemedeus/mcp-store-gate scaffold ./tools.json --server "My App" --out ./evals.json
-
-# Test HTTP 200 silent semantic failures (wrong entity, unit drift, renamed field, stale 402 quote)
-npx --yes github:epistemedeus/mcp-store-gate semantic ./fixtures/negative/semantic-bad.json
+npx mcp-store-gate live https://your-server.example.com/mcp
 ```
 
-## GitHub Action (CI Gate)
+## Live 1,000-Server Finding
 
-Add `.github/workflows/mcp-store-gate.yml`:
+**493 / 1,000 (49.3%) public MCP servers fail store-gate checks, with 11,132 total findings.** Explore the full data in the [live JSON scoreboard API](https://storegate-live-api-production.up.railway.app/api/scoreboard).
+
+Show your own result with the live SVG badge:
+
+```markdown
+[![StoreGate](https://storegate-live-api-production.up.railway.app/badge?url=https%3A%2F%2Fyour-server.example.com%2Fmcp)](https://storegate-live-api-production.up.railway.app)
+```
+
+[![StoreGate](https://storegate-live-api-production.up.railway.app/badge?url=https%3A%2F%2Fyour-server.example.com%2Fmcp)](https://storegate-live-api-production.up.railway.app)
+
+## What It Checks
+
+- **Store and Registry gates**: Official MCP Registry `server.json` (4KB cap, SemVer, HTTPS transport), OAuth 2.1 RFC 9728 PRM and RFC 8414/DCR metadata (canonical `resource`, `scopes_supported`, PKCE `S256`), tool `title` placement, `readOnlyHint`/`destructiveHint`/`openWorldHint` consistency, prompt-steering lint, mega-tool limits, recursive `additionalProperties: false`, and 5-positive/3-negative ChatGPT App evaluation scaffolds.
+- **HTTP-200 silent semantic failure gates**: entity CIK/name mismatch (`0000789019` MSFT vs `0000320193` AAPL), renamed response fields, unit drift, and stale 402 quotes.
+- **Paste-ready remediation patches (`patch`)**: exact JSON snippets and unified diffs for OAuth PRM/AS, strict JSON Schemas, MCP tool annotations, and neutral tool descriptions.
+- **5-client compatibility matrix (`matrix`)**: predicts `PASS`, `WARN`, or `FAIL` across Claude Connectors, ChatGPT Apps, Official MCP Registry, Cursor, and Cline.
+- **SARIF 2.1.0 for GitHub Code Scanning (`--format sarif`, `--sarif-file`)**: every finding lands in the repository Security tab with a rule catalog, guide links, and `security-severity` scores.
+- **Official MCP Registry publishing (`init-oidc`)**: generates a ready-to-commit `server.json` (2025-12-11 schema) and a GitHub Actions workflow that publishes with `mcp-publisher login github-oidc`.
+
+## Commands
+
+| Command | What it does | Example |
+| --- | --- | --- |
+| `live` | Read-only probe of a remote MCP server (well-known metadata, initialize, tools/list) | `npx mcp-store-gate live https://your-server.example.com/mcp` |
+| `check` | Validate a local bundle directory or JSON manifest | `npx mcp-store-gate check ./mcp-bundle` |
+| `matrix` | Predict PASS, WARN, or FAIL across 5 MCP clients | `npx mcp-store-gate matrix https://your-server.example.com/mcp` |
+| `patch` | Generate paste-ready remediation patches (markdown, json, diff) | `npx mcp-store-gate patch https://your-server.example.com/mcp --format diff` |
+| `init-oidc` | Generate `server.json` and the GitHub OIDC publish workflow | `npx mcp-store-gate init-oidc --namespace io.github.<owner>/<slug> --mcp-url https://your-server.example.com/mcp` |
+| `semantic` | Check HTTP-200 semantic response assertions | `npx mcp-store-gate semantic semantic.json` |
+| `scaffold` | Generate a 5-positive / 3-negative ChatGPT App evaluation scaffold | `npx mcp-store-gate scaffold tools.json --server my-mcp` |
+
+`check`, `live`, and `semantic` accept `--format text|json|sarif` and `--sarif-file <file>`. Exit codes: `0` pass, `1` gate failure, `2` usage or input error.
+
+Common flags: `--fail-on-warn` / `--strict`, `--out <file>`, `--timeout <ms>`, `--no-mcp`, `--required-scope <scope>`, `--github-annotations`, `--version`, `--help`.
+
+## GitHub Actions + SARIF Code Scanning
 
 ```yaml
 name: MCP Store Gate
-on: [pull_request, push]
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+  security-events: write
 
 jobs:
   store-gate:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: epistemedeus/mcp-store-gate@v0.1.0
+
+      - id: gate
+        uses: epistemedeus/mcp-store-gate@v1
         with:
-          target: ./mcp-bundle
-          format: text
+          path: ./mcp-bundle
+          sarif-file: storegate.sarif
+
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: ${{ steps.gate.outputs.sarif-file }}
+          category: mcp-store-gate
 ```
 
-For a live staging endpoint, pass `mode: live` and `target: https://your-staging.com/mcp`.
+The SARIF log and the `sarif-file` output are written even when the gate fails, so `if: always()` uploads findings for failing runs. Each SARIF rule carries a `helpUri` pointing to the StoreGate guides at https://storegate-live-api-production.up.railway.app/guides and a `security-severity` score that GitHub maps to Critical, High, Medium, or Low.
 
-## Live Scan: 16 of 30 Production SaaS MCP Servers Failed (2026-12-24 UTC)
+Action inputs: `path`, `url`, `semantic-spec`, `strict`, `format`, `fail-on-warn`, `sarif-file`. Outputs: `passed`, `errors`, `warnings`, `report-path`, `sarif-file`.
 
-Read-only public scan run with `mcp-store-gate v0.1.0` across 20 funded B2B SaaS MCP servers and 10 active Official MCP Registry entries (`data/SCAN-MATRIX-30.json` and `data/SCAN-MATRIX-30.csv`). **16 errors, 0 warnings, 14 passes:**
-
-| Server | Endpoint | Errors | Example Failing Rules |
-| --- | --- | ---: | --- |
-| Browserbase | `https://mcp.browserbase.com/mcp` | 12 | `TOOL-TITLE-001`, `TOOL-ANN-003` |
-| Qdrant | `https://search.qdrant.tech/mcp` | 10 | Tool schema & annotation findings |
-| Firecrawl | `https://mcp.firecrawl.dev/v2/mcp` | 9 | `TOOL-SCHEMA-001`, `TOOL-MEGA-002` |
-| Upstash (Context7) | `https://mcp.context7.com/mcp` | 4 | `TOOL-PROMPT-001`, `TOOL-SCHEMA-001`, `TOOL-ANN-002` |
-| Box | `https://mcp.box.com/mcp` | 3 | `OAUTH-002`, `OAUTH-003`, `OAUTH-007` |
-| Render | `https://mcp.render.com/mcp` | 2 | `OAUTH-007`, `OAUTH-003` |
-| Tavily | `https://mcp.tavily.com/mcp` | 2 | `OAUTH-002` |
-| Vercel | `https://mcp.vercel.com` | 1 | `OAUTH-002` (PRM trailing slash mismatch) |
-| Atlassian | `https://mcp.atlassian.com/v1/mcp` | 1 | `OAUTH-003` (missing `scopes_supported`) |
-| Monday.com | `https://mcp.monday.com/mcp` | 1 | `OAUTH-003` (missing `scopes_supported`) |
-| Auth0 (Okta) | `https://auth0.com/docs/mcp` | 1 | `TOOL-ANN-002` |
-| Webflow, Pinecone, dbt Labs, Contentful, Resend | See `data/SCAN-MATRIX-30.csv` | 1 each | See CSV/JSON |
-
-Reproduce any single row yourself in seconds:
+## Publish to the Official MCP Registry with GitHub OIDC
 
 ```bash
-npx --yes github:epistemedeus/mcp-store-gate live https://mcp.vercel.com
+npx mcp-store-gate init-oidc --namespace io.github.<owner>/<slug> --mcp-url https://your-server.example.com/mcp
 ```
 
-## Rule Families
+This writes two ready-to-commit files:
 
-- **`REG-001..006` (Official MCP Registry):** `server.json` validity, 4 KB metadata cap, HTTPS remote endpoints, immutable version fields.
-- **`OAUTH-002..007` (OAuth 2.1 PRM / AS / DCR):** Raw trailing-slash, path, `%2F`, whitespace, and explicit default-port (`:443`/`:80`) mismatch checks, PKCE `S256`, empty or invisible Unicode zero-width `scopes_supported`, missing required write scopes, missing RFC 7591 `registration_endpoint`.
-- **`TOOL-*` (Claude Connectors & ChatGPT Apps):** Missing or conflicting `title`, `readOnlyHint`/`destructiveHint`/`openWorldHint` contradictions (including arbitrary SQL/code execution marked `readOnlyHint: true`), prompt-steering text, mega-tool size and >15 parameter checks, missing `additionalProperties: false`.
-- **`EVAL-001..002` (ChatGPT Apps Review):** Validates required 5 positive + 3 negative/graceful-failure test cases and generates a starter scaffold.
-- **`SEM-001..004` (HTTP 200 Silent Semantic Failures):** Wrong company CIK/entity swap (e.g. Microsoft `0000789019` vs Apple `0000320193`, plus camelCase/snake_case `entityName` contradiction), renamed fields, unit drift (e.g. USD vs `amount_cents`), stale HTTP 402 price quotes.
+- `server.json`: Official MCP Registry manifest on the `2025-12-11` schema, with `name`, `title`, `description`, `version`, `repository`, and a `streamable-http` remote.
+- `.github/workflows/publish-mcp-registry.yml`: runs on `release: published` and `workflow_dispatch` with `id-token: write`, validates `server.json` with mcp-store-gate, installs `mcp-publisher`, runs `mcp-publisher login github-oidc`, and runs `mcp-publisher publish`.
 
-## Local Development
+Commit both files and publish a GitHub release to list the server in the Official MCP Registry.
+
+## Library
+
+```js
+import {
+  VERSION,
+  checkBundlePath,
+  probeLiveServer,
+  generateRemediationPatches,
+  evaluateClientMatrix,
+  formatSarif,
+  generateOidcScaffold,
+} from "mcp-store-gate";
+
+import { formatRemediationPatches } from "mcp-store-gate/patch";
+import { SARIF_RULE_CATALOG } from "mcp-store-gate/sarif";
+import { buildServerJson } from "mcp-store-gate/init-oidc";
+```
+
+## Pricing
+
+**USD**
+
+- **$49 USD First-Use Audit Report**: [samedaydesk.com/first-use-report](https://samedaydesk.com/first-use-report)
+- **$490 USD Fix-to-Pass Pack (Stripe)**: [buy.stripe.com/7sY00keoqbLN899282eZ20F](https://buy.stripe.com/7sY00keoqbLN899282eZ20F)
+
+**USDC**
+
+- **0.05 USDC automated x402 Deep-Patch API**: [storegate-live-api-production.up.railway.app/api/deep-patch](https://storegate-live-api-production.up.railway.app/api/deep-patch), paid on Base mainnet in Base USDC `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` to treasury `0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee`.
+
+The CLI and GitHub Action are free under the MIT license.
+
+## Development
 
 ```bash
-npm test   # 18/18 unit and adversarial regression tests pass (Node >= 20, 0 dependencies)
+git clone https://github.com/epistemedeus/mcp-store-gate.git
+cd mcp-store-gate
+npm test
 ```
 
-## Need It Fixed Fast?
+## License
 
-- **$49 USD Audit Report:** Complete human-reviewed Store-Gate + silent semantic failure audit with exact line-by-line patches.
-- **$490 USD Fix-to-Pass Conformance Pack:** End-to-end remediation across OAuth 2.1 PRM/DCR, tool annotations, schemas, and reproducible review test cases.
-- Start here: [samedaydesk.com/first-use-report](https://samedaydesk.com/first-use-report)
-
-MIT License.
-
-## Live Web API, Remote MCP & Status Badge
-
-- **Live API & 100-Server Scoreboard:** https://storegate-live-api-production.up.railway.app
-- **Remote Streamable-HTTP MCP:** `https://storegate-live-api-production.up.railway.app/mcp`
-- **State of Live SaaS MCP Servers (Dec 2026, 55/100 failed):** [data/STATE-OF-MCP-SERVERS-DEC-2026.md](data/STATE-OF-MCP-SERVERS-DEC-2026.md)
-- **Live SVG README Badge:**
-
-```markdown
-![MCP Store-Gate](https://storegate-live-api-production.up.railway.app/badge?url=https%3A%2F%2Fyour-server.com%2Fmcp)
-```
+MIT

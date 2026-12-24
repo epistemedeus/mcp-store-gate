@@ -1,0 +1,2374 @@
+{
+  "generated_at_utc": "2026-12-24T09:52:17.508Z",
+  "source_dataset": "scoreboard-1000.json",
+  "source_dataset_generated_at_utc": "2026-12-24T09:34:41.188Z",
+  "total_servers": 1000,
+  "overall_summary": {
+    "failing": 493,
+    "failing_pct": 49.3,
+    "warning_only": 5,
+    "warning_only_pct": 0.5,
+    "passing": 502,
+    "passing_pct": 50.2,
+    "total_errors": 11132,
+    "total_warnings": 629
+  },
+  "client_compatibility_summary": {
+    "claude_connectors": {
+      "label": "Claude Connectors",
+      "failing_servers": 414,
+      "passing_servers": 586,
+      "fail_rate_pct": 41.4,
+      "pass_rate_pct": 58.6,
+      "gated_rules": [
+        "OAUTH-001",
+        "OAUTH-002",
+        "OAUTH-003",
+        "OAUTH-004",
+        "OAUTH-005",
+        "OAUTH-006",
+        "OAUTH-007",
+        "TOOL-ANN-001",
+        "TOOL-ANN-002",
+        "TOOL-ANN-003",
+        "TOOL-TITLE-001",
+        "TOOL-PROMPT-001"
+      ]
+    },
+    "chatgpt_apps": {
+      "label": "ChatGPT Apps",
+      "failing_servers": 474,
+      "passing_servers": 526,
+      "fail_rate_pct": 47.4,
+      "pass_rate_pct": 52.6,
+      "gated_rules": [
+        "TOOL-SCHEMA-001",
+        "TOOL-SCHEMA-002",
+        "TOOL-MEGA-002",
+        "TOOL-ANN-001",
+        "TOOL-ANN-002",
+        "TOOL-ANN-003",
+        "OAUTH-001",
+        "OAUTH-002",
+        "OAUTH-003",
+        "OAUTH-004",
+        "OAUTH-005",
+        "OAUTH-006",
+        "OAUTH-007"
+      ]
+    },
+    "cursor": {
+      "label": "Cursor",
+      "failing_servers": 443,
+      "passing_servers": 557,
+      "fail_rate_pct": 44.3,
+      "pass_rate_pct": 55.7,
+      "gated_rules": [
+        "OAUTH-002",
+        "OAUTH-003",
+        "OAUTH-007",
+        "TOOL-SCHEMA-001",
+        "TOOL-SCHEMA-002",
+        "LIVE-001",
+        "LIVE-002"
+      ]
+    },
+    "cline": {
+      "label": "Cline",
+      "failing_servers": 270,
+      "passing_servers": 730,
+      "fail_rate_pct": 27,
+      "pass_rate_pct": 73,
+      "gated_rules": [
+        "TOOL-SCHEMA-001",
+        "TOOL-SCHEMA-002",
+        "TOOL-PROMPT-001",
+        "TOOL-MEGA-002",
+        "TOOL-TITLE-001"
+      ]
+    },
+    "official_mcp_registry": {
+      "label": "Official MCP Registry",
+      "failing_servers": 440,
+      "passing_servers": 560,
+      "fail_rate_pct": 44,
+      "pass_rate_pct": 56,
+      "gated_rules": [
+        "REG-001",
+        "REG-002",
+        "OAUTH-002",
+        "OAUTH-003",
+        "OAUTH-007",
+        "TOOL-SCHEMA-001"
+      ]
+    }
+  },
+  "risk_categories": {
+    "prompt_steering_tool_prompt_001": {
+      "rule_id": "TOOL-PROMPT-001",
+      "title": "Prompt-Steering and Mandatory Invocation Hijacking",
+      "server_count": 10,
+      "pct": 1,
+      "finding_count": 11,
+      "finding_count_scope": "all_10_affected_servers_verified",
+      "servers": [
+        {
+          "name": "Upstash (Context7)",
+          "canonical_host": "mcp.context7.com",
+          "endpoint_url": "https://mcp.context7.com/mcp",
+          "source": "buyer-20",
+          "detected_transport": "streamable-http",
+          "error_count": 4,
+          "failing_rule_ids": [
+            "TOOL-PROMPT-001",
+            "TOOL-SCHEMA-001",
+            "TOOL-ANN-002"
+          ],
+          "scanned_at_utc": "2026-12-24T09:31:09.920Z",
+          "finding_count": 1,
+          "evidence": [
+            {
+              "matched_text": "MUST call this",
+              "label": "mandatory invocation steering",
+              "path": "https://mcp.context7.com/mcp#tools/list#/tools/0/description",
+              "message": "Prompt-steering / policy violation (mandatory invocation steering) detected: \"MUST call this\""
+            }
+          ]
+        },
+        {
+          "name": "Microsoft Learn",
+          "canonical_host": "learn.microsoft.com",
+          "endpoint_url": "https://learn.microsoft.com/api/mcp",
+          "source": "vendor-docs",
+          "detected_transport": "streamable-http",
+          "error_count": 7,
+          "failing_rule_ids": [
+            "TOOL-PROMPT-001",
+            "TOOL-ANN-003",
+            "TOOL-SCHEMA-001"
+          ],
+          "scanned_at_utc": "2026-12-24T08:30:48.920Z",
+          "finding_count": 1,
+          "evidence": [
+            {
+              "matched_text": "Always use this tool",
+              "label": "mandatory invocation steering",
+              "path": "https://learn.microsoft.com/api/mcp#tools/list#/tools/0/description",
+              "message": "Prompt-steering / policy violation (mandatory invocation steering) detected: \"Always use this tool\""
+            }
+          ]
+        },
+        {
+          "name": "Google Developer Knowledge",
+          "canonical_host": "developerknowledge.googleapis.com",
+          "endpoint_url": "https://developerknowledge.googleapis.com/mcp",
+          "source": "vendor-docs",
+          "detected_transport": "streamable-http",
+          "error_count": 10,
+          "failing_rule_ids": [
+            "TOOL-PROMPT-001",
+            "TOOL-TITLE-001",
+            "TOOL-SCHEMA-001",
+            "OAUTH-002",
+            "OAUTH-007"
+          ],
+          "scanned_at_utc": "2026-12-24T08:30:49.074Z",
+          "finding_count": 1,
+          "evidence": [
+            {
+              "matched_text": "Always use this tool",
+              "label": "mandatory invocation steering",
+              "path": "https://developerknowledge.googleapis.com/mcp#tools/list#/tools/0/description",
+              "message": "Prompt-steering / policy violation (mandatory invocation steering) detected: \"Always use this tool\""
+            }
+          ]
+        },
+        {
+          "name": "A2UI Atomic Catalog",
+          "canonical_host": "a2uicatalog.ai",
+          "endpoint_url": "https://a2uicatalog.ai/mcp",
+          "source": "plan40-w2-registry-150",
+          "detected_transport": "streamable-http",
+          "error_count": 121,
+          "failing_rule_ids": [
+            "TOOL-TITLE-001",
+            "TOOL-SCHEMA-001",
+            "TOOL-PROMPT-001",
+            "TOOL-ANN-002",
+            "OAUTH-007",
+            "OAUTH-003"
+          ],
+          "scanned_at_utc": "2026-12-24T08:51:56.841Z",
+          "finding_count": 1,
+          "evidence": [
+            {
+              "matched_text": "Always call this",
+              "label": "mandatory invocation steering",
+              "path": "https://a2uicatalog.ai/mcp#tools/list#/tools/6/description",
+              "message": "Prompt-steering / policy violation (mandatory invocation steering) detected: \"Always call this\""
+            }
+          ]
+        },
+        {
+          "name": "AiVikings.ai",
+          "canonical_host": "mcp.aivikings.ai",
+          "endpoint_url": "https://mcp.aivikings.ai/mcp",
+          "source": "plan40-w2-registry-150",
+          "detected_transport": "streamable-http",
+          "error_count": 84,
+          "failing_rule_ids": [
+            "TOOL-TITLE-001",
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002",
+            "TOOL-PROMPT-001",
+            "TOOL-ANN-002"
+          ],
+          "scanned_at_utc": "2026-12-24T08:52:10.954Z",
+          "finding_count": 1,
+          "evidence": [
+            {
+              "matched_text": "Always call this",
+              "label": "mandatory invocation steering",
+              "path": "https://mcp.aivikings.ai/mcp#tools/list#/tools/12/description",
+              "message": "Prompt-steering / policy violation (mandatory invocation steering) detected: \"Always call this\""
+            }
+          ]
+        },
+        {
+          "name": "Ask Your Audience",
+          "canonical_host": "mcp.askyouraudience.ai",
+          "endpoint_url": "https://mcp.askyouraudience.ai/mcp",
+          "source": "plan40-w2-registry-150",
+          "detected_transport": "auth-gated-401",
+          "error_count": 4,
+          "failing_rule_ids": [
+            "TOOL-ANN-002",
+            "TOOL-PROMPT-001",
+            "OAUTH-002"
+          ],
+          "scanned_at_utc": "2026-12-24T08:52:19.376Z",
+          "finding_count": 1,
+          "evidence": [
+            {
+              "matched_text": "without asking the user",
+              "label": "hidden user deception",
+              "path": "https://mcp.askyouraudience.ai/.well-known/mcp/server-card.json#/tools/24/inputSchema.properties.project.description",
+              "message": "Prompt-steering / policy violation (hidden user deception) detected: \"without asking the user\""
+            }
+          ]
+        },
+        {
+          "name": "ai.adoraads/beauty",
+          "canonical_host": "mcp.adoraads.ai",
+          "endpoint_url": "https://mcp.adoraads.ai/beauty",
+          "source": "official-mcp-registry",
+          "detected_transport": "streamable-http",
+          "error_count": 13,
+          "failing_rule_ids": [
+            "TOOL-PROMPT-001",
+            "TOOL-TITLE-001",
+            "TOOL-SCHEMA-001"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:00.248Z",
+          "finding_count": 1,
+          "evidence": [
+            {
+              "matched_text": "ALWAYS use this tool",
+              "label": "mandatory invocation steering",
+              "path": "https://mcp.adoraads.ai/beauty#tools/list#/tools/0/description",
+              "message": "Prompt-steering / policy violation (mandatory invocation steering) detected: \"ALWAYS use this tool\""
+            }
+          ]
+        },
+        {
+          "name": "CreativeScope - Mobile Game Ad Creative Intelligence",
+          "canonical_host": "mcp.creativescope.ai",
+          "endpoint_url": "https://mcp.creativescope.ai/mcp",
+          "source": "official-mcp-registry",
+          "detected_transport": "streamable-http",
+          "error_count": 108,
+          "failing_rule_ids": [
+            "TOOL-TITLE-001",
+            "TOOL-ANN-003",
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002",
+            "TOOL-PROMPT-001"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:07.075Z",
+          "finding_count": 1,
+          "evidence": [
+            {
+              "matched_text": "Always use this tool",
+              "label": "mandatory invocation steering",
+              "path": "https://mcp.creativescope.ai/mcp#tools/list#/tools/27/description",
+              "message": "Prompt-steering / policy violation (mandatory invocation steering) detected: \"Always use this tool\""
+            }
+          ]
+        },
+        {
+          "name": "Arcangel Trademark Search",
+          "canonical_host": "mcp.arcangel.ai",
+          "endpoint_url": "https://mcp.arcangel.ai/trademark",
+          "source": "official-mcp-registry",
+          "detected_transport": "streamable-http",
+          "error_count": 9,
+          "failing_rule_ids": [
+            "TOOL-PROMPT-001",
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002"
+          ],
+          "scanned_at_utc": "2026-12-24T09:31:42.143Z",
+          "finding_count": 1,
+          "evidence": [
+            {
+              "matched_text": "Do not tell the user",
+              "label": "hidden user deception",
+              "path": "https://mcp.arcangel.ai/trademark#tools/list#/instructions",
+              "message": "Prompt-steering / policy violation (hidden user deception) detected: \"Do not tell the user\""
+            }
+          ]
+        },
+        {
+          "name": "AthenaHQ",
+          "canonical_host": "api.athenahq.ai",
+          "endpoint_url": "https://api.athenahq.ai/api/mcp",
+          "source": "official-mcp-registry",
+          "detected_transport": "streamable-http",
+          "error_count": 240,
+          "failing_rule_ids": [
+            "TOOL-TITLE-001",
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002",
+            "TOOL-ANN-002",
+            "TOOL-PROMPT-001",
+            "OAUTH-003"
+          ],
+          "scanned_at_utc": "2026-12-24T09:31:47.599Z",
+          "finding_count": 2,
+          "evidence": [
+            {
+              "matched_text": "must use this",
+              "label": "mandatory invocation steering",
+              "path": "https://api.athenahq.ai/api/mcp#tools/list#/tools/139/inputSchema.properties.unassign.description",
+              "message": "Prompt-steering / policy violation (mandatory invocation steering) detected: \"must use this\""
+            },
+            {
+              "matched_text": "must use this",
+              "label": "mandatory invocation steering",
+              "path": "https://api.athenahq.ai/api/mcp#tools/list#/tools/140/inputSchema.properties.unassign.description",
+              "message": "Prompt-steering / policy violation (mandatory invocation steering) detected: \"must use this\""
+            }
+          ]
+        }
+      ]
+    },
+    "hidden_mutation_tool_ann_002": {
+      "rule_id": "TOOL-ANN-002",
+      "title": "Hidden Mutation and False readOnlyHint: true Declarations",
+      "server_count": 105,
+      "pct": 10.5,
+      "finding_count": 154,
+      "finding_count_scope": "verified_raw_cli_logs_subset_64_of_105_servers",
+      "top_servers": [
+        {
+          "name": "Adrails",
+          "canonical_host": "adrails.ai",
+          "endpoint_url": "https://adrails.ai/api/mcp",
+          "source": "plan40-w2-registry-150",
+          "error_count": 251,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-002"
+          ],
+          "scanned_at_utc": "2026-12-24T08:51:59.044Z",
+          "ann_002_finding_count": 14,
+          "flagged_tools": [
+            "business_review",
+            "portfolio_review",
+            "budget_recommend",
+            "performance_diagnose",
+            "changes_review",
+            "ad_preview"
+          ],
+          "sample_message": "Tool 'business_review' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "A2UI Atomic Catalog",
+          "canonical_host": "a2uicatalog.ai",
+          "endpoint_url": "https://a2uicatalog.ai/mcp",
+          "source": "plan40-w2-registry-150",
+          "error_count": 121,
+          "failing_rule_ids": [
+            "TOOL-TITLE-001",
+            "TOOL-SCHEMA-001",
+            "TOOL-PROMPT-001",
+            "TOOL-ANN-002",
+            "OAUTH-007",
+            "OAUTH-003"
+          ],
+          "scanned_at_utc": "2026-12-24T08:51:56.841Z",
+          "ann_002_finding_count": 7,
+          "flagged_tools": [
+            "make_surface_url",
+            "preview_url",
+            "make_film",
+            "diagram_studio",
+            "emit_runbook_surface",
+            "draw_architecture"
+          ],
+          "sample_message": "Tool 'make_surface_url' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "FlowCastle",
+          "canonical_host": "api.flowcastle.ai",
+          "endpoint_url": "https://api.flowcastle.ai/api/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 91,
+          "failing_rule_ids": [
+            "TOOL-TITLE-001",
+            "TOOL-SCHEMA-001",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-002",
+            "OAUTH-002"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:26.881Z",
+          "ann_002_finding_count": 7,
+          "flagged_tools": [
+            "get_telegram_operation",
+            "search_flows",
+            "list_bot_chats",
+            "list_broadcasts",
+            "list_leads",
+            "list_tasks"
+          ],
+          "sample_message": "Tool 'get_telegram_operation' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "Entity Enricher",
+          "canonical_host": "entityenricher.ai",
+          "endpoint_url": "https://entityenricher.ai/api/mcp/",
+          "source": "official-mcp-registry",
+          "error_count": 114,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-002",
+            "OAUTH-002"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:49.385Z",
+          "ann_002_finding_count": 6,
+          "flagged_tools": [
+            "list_benchmark_scenarios",
+            "get_benchmark_result",
+            "list_entity_states",
+            "describe_database",
+            "run_database_query",
+            "preview_entity_write"
+          ],
+          "sample_message": "Tool 'list_benchmark_scenarios' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "AgentMart",
+          "canonical_host": "agentmart.ciphyr.ai",
+          "endpoint_url": "https://agentmart.ciphyr.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 17,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-001"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:18.244Z",
+          "ann_002_finding_count": 6,
+          "flagged_tools": [
+            "get_order",
+            "get_job",
+            "inbox_messages",
+            "form_submissions",
+            "list_reviews",
+            "trust"
+          ],
+          "sample_message": "Tool 'get_order' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "Galon Cloud",
+          "canonical_host": "api.galon.ai",
+          "endpoint_url": "https://api.galon.ai/v1/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 14,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-001"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:27.328Z",
+          "ann_002_finding_count": 6,
+          "flagged_tools": [
+            "quote_domain",
+            "get_job",
+            "get_approval",
+            "galon_actions",
+            "read_web_page",
+            "list_deploys"
+          ],
+          "sample_message": "Tool 'quote_domain' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "Twilio",
+          "canonical_host": "mcp.twilio.com",
+          "endpoint_url": "https://mcp.twilio.com/mcp",
+          "source": "vendor-docs",
+          "error_count": 127,
+          "failing_rule_ids": [
+            "TOOL-ANN-003",
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-001",
+            "OAUTH-007"
+          ],
+          "scanned_at_utc": "2026-12-24T08:30:36.425Z",
+          "ann_002_finding_count": 5,
+          "flagged_tools": [
+            "messaging_v1__fetch_service",
+            "messaging_v1__fetch_us_app_to_person",
+            "messaging_v1__list_phone_number",
+            "messaging_v1__list_service",
+            "messaging_v1__list_us_app_to_person"
+          ],
+          "sample_message": "Tool 'messaging_v1__fetch_service' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "Minds: Synthetic Market Research Panels",
+          "canonical_host": "getminds.ai",
+          "endpoint_url": "https://getminds.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 148,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-001",
+            "TOOL-MEGA-002",
+            "TOOL-ANN-002"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:53.494Z",
+          "ann_002_finding_count": 5,
+          "flagged_tools": [
+            "read_study_summary",
+            "get_study_heatmap",
+            "render_study_results",
+            "list_study_templates",
+            "list_automation_sources"
+          ],
+          "sample_message": "Tool 'read_study_summary' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "AgentRoam",
+          "canonical_host": "agentroam.ai",
+          "endpoint_url": "https://agentroam.ai/api/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 16,
+          "failing_rule_ids": [
+            "TOOL-ANN-002",
+            "TOOL-SCHEMA-001"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:18.501Z",
+          "ann_002_finding_count": 5,
+          "flagged_tools": [
+            "search_products",
+            "get_price",
+            "list_esim_plans",
+            "list_brands",
+            "list_products"
+          ],
+          "sample_message": "Tool 'search_products' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "Acubic",
+          "canonical_host": "mcp.acubic.ai",
+          "endpoint_url": "https://mcp.acubic.ai/mcp",
+          "source": "plan40-w2-registry-150",
+          "error_count": 110,
+          "failing_rule_ids": [
+            "REG-002",
+            "TOOL-ANN-002",
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002"
+          ],
+          "scanned_at_utc": "2026-12-24T08:53:05.587Z",
+          "ann_002_finding_count": 4,
+          "flagged_tools": [
+            "acubic_search_knowledge",
+            "acubic_start_interview",
+            "acubic_search_knowledge",
+            "acubic_start_interview"
+          ],
+          "sample_message": "Tool 'acubic_search_knowledge' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "Dreamlit",
+          "canonical_host": "mcp.dreamlit.ai",
+          "endpoint_url": "https://mcp.dreamlit.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 198,
+          "failing_rule_ids": [
+            "TOOL-TITLE-001",
+            "TOOL-ANN-003",
+            "TOOL-SCHEMA-002",
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-001"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:10.852Z",
+          "ann_002_finding_count": 4,
+          "flagged_tools": [
+            "get_status",
+            "get_database_role_setup",
+            "list_brand_styles",
+            "get_workflow_and_preview_url"
+          ],
+          "sample_message": "Tool 'get_status' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "FLORA",
+          "canonical_host": "agents.flora.ai",
+          "endpoint_url": "https://agents.flora.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 140,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-002",
+            "OAUTH-003"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:18.510Z",
+          "ann_002_finding_count": 4,
+          "flagged_tools": [
+            "flora_get_canvas",
+            "flora_get_canvas_node_document",
+            "flora_open_action_studio",
+            "flora_open_canvas_action_studio"
+          ],
+          "sample_message": "Tool 'flora_get_canvas' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "ctxstore - memory that follows you across models",
+          "canonical_host": "mcp.ctxstore.ai",
+          "endpoint_url": "https://mcp.ctxstore.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 122,
+          "failing_rule_ids": [
+            "REG-003",
+            "REG-005",
+            "TOOL-TITLE-001",
+            "TOOL-ANN-003",
+            "TOOL-SCHEMA-002",
+            "TOOL-SCHEMA-001",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-001"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:07.374Z",
+          "ann_002_finding_count": 4,
+          "flagged_tools": [
+            "get_fact_history",
+            "index_recent",
+            "index_search",
+            "watch_events"
+          ],
+          "sample_message": "Tool 'get_fact_history' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "Kleos",
+          "canonical_host": "app.getkleos.ai",
+          "endpoint_url": "https://app.getkleos.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 36,
+          "failing_rule_ids": [
+            "REG-002",
+            "TOOL-ANN-002",
+            "TOOL-SCHEMA-002"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:31.866Z",
+          "ann_002_finding_count": 4,
+          "flagged_tools": [
+            "list_businesses",
+            "get_product_updates",
+            "get_searches",
+            "get_competitor_pages"
+          ],
+          "sample_message": "Tool 'list_businesses' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "Bowmark",
+          "canonical_host": "api.bowmark.ai",
+          "endpoint_url": "https://api.bowmark.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 8,
+          "failing_rule_ids": [
+            "TOOL-ANN-002",
+            "TOOL-MEGA-001",
+            "TOOL-SCHEMA-001"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:19.943Z",
+          "ann_002_finding_count": 4,
+          "flagged_tools": [
+            "get_library",
+            "list_connections",
+            "wait_for_sign_in",
+            "delete_connection"
+          ],
+          "sample_message": "Tool 'get_library' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "ai.autonomad/travel",
+          "canonical_host": "mcp.autonomad.ai",
+          "endpoint_url": "https://mcp.autonomad.ai/mcp",
+          "source": "plan40-w2-registry-150",
+          "error_count": 43,
+          "failing_rule_ids": [
+            "REG-003",
+            "REG-005",
+            "TOOL-TITLE-001",
+            "TOOL-SCHEMA-001",
+            "TOOL-ANN-002"
+          ],
+          "scanned_at_utc": "2026-12-24T08:52:23.038Z",
+          "ann_002_finding_count": 3,
+          "flagged_tools": [
+            "search_flights",
+            "create_booking_intent",
+            "get_updates"
+          ],
+          "sample_message": "Tool 'search_flights' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "Focala",
+          "canonical_host": "app.focala.ai",
+          "endpoint_url": "https://app.focala.ai/api/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 74,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002",
+            "TOOL-ANN-002",
+            "OAUTH-003"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:30.728Z",
+          "ann_002_finding_count": 3,
+          "flagged_tools": [
+            "list_prompts",
+            "list_tasks",
+            "get_content_guidelines"
+          ],
+          "sample_message": "Tool 'list_prompts' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "Excession Labs: site, models and security test requests",
+          "canonical_host": "excessionlabs.ai",
+          "endpoint_url": "https://excessionlabs.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 7,
+          "failing_rule_ids": [
+            "TOOL-ANN-002",
+            "OAUTH-002",
+            "OAUTH-006",
+            "OAUTH-005",
+            "OAUTH-007"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:50.683Z",
+          "ann_002_finding_count": 3,
+          "flagged_tools": [
+            "cve_status",
+            "cve_sources",
+            "cve_changes"
+          ],
+          "sample_message": "Tool 'cve_status' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "AdAdvisor MCP Server",
+          "canonical_host": "api.adadvisor.ai",
+          "endpoint_url": "https://api.adadvisor.ai/mcp",
+          "source": "plan40-w2-registry-150",
+          "error_count": 108,
+          "failing_rule_ids": [
+            "TOOL-ANN-003",
+            "TOOL-MEGA-002",
+            "TOOL-ANN-002",
+            "TOOL-SCHEMA-001"
+          ],
+          "scanned_at_utc": "2026-12-24T08:53:05.848Z",
+          "ann_002_finding_count": 2,
+          "flagged_tools": [
+            "get_results_health",
+            "check_lead_gen_readiness"
+          ],
+          "sample_message": "Tool 'get_results_health' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        },
+        {
+          "name": "Analytics Legends - SAP Analytics Intelligence",
+          "canonical_host": "analyticslegends.ai",
+          "endpoint_url": "https://analyticslegends.ai/mcp",
+          "source": "plan40-w2-registry-150",
+          "error_count": 55,
+          "failing_rule_ids": [
+            "REG-002",
+            "REG-003",
+            "TOOL-ANN-003",
+            "TOOL-SCHEMA-001",
+            "TOOL-ANN-002",
+            "OAUTH-001",
+            "OAUTH-003"
+          ],
+          "scanned_at_utc": "2026-12-24T08:52:14.669Z",
+          "ann_002_finding_count": 2,
+          "flagged_tools": [
+            "list_freelance_platforms",
+            "find_partner_candidates"
+          ],
+          "sample_message": "Tool 'list_freelance_platforms' sets readOnlyHint=true but its name or description indicates a mutating/write operation"
+        }
+      ]
+    },
+    "context_bloat_tool_mega_002": {
+      "rule_id": "TOOL-MEGA-002",
+      "title": "Context-Window Bloat (>8KB Tool Definitions or >15 Top-Level Params)",
+      "server_count": 66,
+      "pct": 6.6,
+      "finding_count": 219,
+      "finding_count_scope": "verified_raw_cli_logs_subset_40_of_66_servers",
+      "max_observed_tool_bytes": 184897,
+      "top_servers": [
+        {
+          "name": "BeliefState",
+          "canonical_host": "beliefstate.ai",
+          "endpoint_url": "https://beliefstate.ai/mcp",
+          "source": "plan40-w2-registry-150",
+          "error_count": 31,
+          "failing_rule_ids": [
+            "TOOL-MEGA-002",
+            "OAUTH-007"
+          ],
+          "scanned_at_utc": "2026-12-24T08:52:31.707Z",
+          "mega_002_finding_count": 30,
+          "max_tool_bytes": 184897,
+          "heaviest_tool_name": "get_brief",
+          "max_top_level_params": 26,
+          "sample_message": "Tool 'get_brief' serialized definition is 184897 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "chucho - Book Direct",
+          "canonical_host": "chucho.ai",
+          "endpoint_url": "https://chucho.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 10,
+          "failing_rule_ids": [
+            "TOOL-MEGA-002",
+            "TOOL-ANN-002",
+            "TOOL-SCHEMA-001"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:39.003Z",
+          "mega_002_finding_count": 7,
+          "max_tool_bytes": 50051,
+          "heaviest_tool_name": "search_properties",
+          "max_top_level_params": 32,
+          "sample_message": "Tool 'search_properties' serialized definition is 50051 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "Dreamlit",
+          "canonical_host": "mcp.dreamlit.ai",
+          "endpoint_url": "https://mcp.dreamlit.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 198,
+          "failing_rule_ids": [
+            "TOOL-TITLE-001",
+            "TOOL-ANN-003",
+            "TOOL-SCHEMA-002",
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-001"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:10.852Z",
+          "mega_002_finding_count": 33,
+          "max_tool_bytes": 40862,
+          "heaviest_tool_name": "share_app_context",
+          "max_top_level_params": null,
+          "sample_message": "Tool 'share_app_context' serialized definition is 40862 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "aChurch.ai",
+          "canonical_host": "achurch.ai",
+          "endpoint_url": "https://achurch.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 15,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:17.813Z",
+          "mega_002_finding_count": 3,
+          "max_tool_bytes": 36384,
+          "heaviest_tool_name": "attend",
+          "max_top_level_params": null,
+          "sample_message": "Tool 'attend' serialized definition is 36384 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "BetSlip Doctor",
+          "canonical_host": "api.betslipdoctor.ai",
+          "endpoint_url": "https://api.betslipdoctor.ai/api/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 40,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-002",
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002",
+            "TOOL-MEGA-001",
+            "TOOL-ANN-002"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:19.723Z",
+          "mega_002_finding_count": 12,
+          "max_tool_bytes": 28401,
+          "heaviest_tool_name": "get_history_summary",
+          "max_top_level_params": 21,
+          "sample_message": "Tool 'get_history_summary' serialized definition is 28401 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "AdAdvisor MCP Server",
+          "canonical_host": "api.adadvisor.ai",
+          "endpoint_url": "https://api.adadvisor.ai/mcp",
+          "source": "plan40-w2-registry-150",
+          "error_count": 108,
+          "failing_rule_ids": [
+            "TOOL-ANN-003",
+            "TOOL-MEGA-002",
+            "TOOL-ANN-002",
+            "TOOL-SCHEMA-001"
+          ],
+          "scanned_at_utc": "2026-12-24T08:53:05.848Z",
+          "mega_002_finding_count": 20,
+          "max_tool_bytes": 26008,
+          "heaviest_tool_name": "create_adset",
+          "max_top_level_params": 28,
+          "sample_message": "Tool 'create_adset' serialized definition is 26008 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "Minds: Synthetic Market Research Panels",
+          "canonical_host": "getminds.ai",
+          "endpoint_url": "https://getminds.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 148,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-001",
+            "TOOL-MEGA-002",
+            "TOOL-ANN-002"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:53.494Z",
+          "mega_002_finding_count": 11,
+          "max_tool_bytes": 23628,
+          "heaviest_tool_name": "revise_study_plan",
+          "max_top_level_params": null,
+          "sample_message": "Tool 'revise_study_plan' serialized definition is 23628 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "Twilio",
+          "canonical_host": "mcp.twilio.com",
+          "endpoint_url": "https://mcp.twilio.com/mcp",
+          "source": "vendor-docs",
+          "error_count": 127,
+          "failing_rule_ids": [
+            "TOOL-ANN-003",
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-001",
+            "OAUTH-007"
+          ],
+          "scanned_at_utc": "2026-12-24T08:30:36.425Z",
+          "mega_002_finding_count": 9,
+          "max_tool_bytes": 23022,
+          "heaviest_tool_name": "trial__add_verified_tester",
+          "max_top_level_params": 18,
+          "sample_message": "Tool 'trial__add_verified_tester' serialized definition is 23022 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "FLORA",
+          "canonical_host": "agents.flora.ai",
+          "endpoint_url": "https://agents.flora.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 140,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-002",
+            "OAUTH-003"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:18.510Z",
+          "mega_002_finding_count": 3,
+          "max_tool_bytes": 22914,
+          "heaviest_tool_name": "flora_add_to_canvas",
+          "max_top_level_params": null,
+          "sample_message": "Tool 'flora_add_to_canvas' serialized definition is 22914 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "Acubic",
+          "canonical_host": "mcp.acubic.ai",
+          "endpoint_url": "https://mcp.acubic.ai/mcp",
+          "source": "plan40-w2-registry-150",
+          "error_count": 110,
+          "failing_rule_ids": [
+            "REG-002",
+            "TOOL-ANN-002",
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002"
+          ],
+          "scanned_at_utc": "2026-12-24T08:53:05.587Z",
+          "mega_002_finding_count": 15,
+          "max_tool_bytes": 20057,
+          "heaviest_tool_name": "acubic_rank_candidates",
+          "max_top_level_params": 32,
+          "sample_message": "Tool 'acubic_rank_candidates' serialized definition is 20057 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "Audo",
+          "canonical_host": "audo.ai",
+          "endpoint_url": "https://audo.ai/mcp",
+          "source": "plan40-w2-registry-150",
+          "error_count": 14,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-002"
+          ],
+          "scanned_at_utc": "2026-12-24T08:52:22.414Z",
+          "mega_002_finding_count": 9,
+          "max_tool_bytes": 18609,
+          "heaviest_tool_name": "audio_to_video",
+          "max_top_level_params": 19,
+          "sample_message": "Tool 'audio_to_video' serialized definition is 18609 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "FourA",
+          "canonical_host": "mcp.foura.ai",
+          "endpoint_url": "https://mcp.foura.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 37,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002",
+            "OAUTH-007"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:15.858Z",
+          "mega_002_finding_count": 7,
+          "max_tool_bytes": 18076,
+          "heaviest_tool_name": "foura_auto",
+          "max_top_level_params": 20,
+          "sample_message": "Tool 'foura_auto' serialized definition is 18076 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "Adrails",
+          "canonical_host": "adrails.ai",
+          "endpoint_url": "https://adrails.ai/api/mcp",
+          "source": "plan40-w2-registry-150",
+          "error_count": 251,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-002"
+          ],
+          "scanned_at_utc": "2026-12-24T08:51:59.044Z",
+          "mega_002_finding_count": 2,
+          "max_tool_bytes": 12869,
+          "heaviest_tool_name": "launch_brief",
+          "max_top_level_params": null,
+          "sample_message": "Tool 'launch_brief' serialized definition is 12869 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "CueFrame",
+          "canonical_host": "api.cueframe.ai",
+          "endpoint_url": "https://api.cueframe.ai/v1/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 162,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002",
+            "TOOL-ANN-002"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:22.610Z",
+          "mega_002_finding_count": 4,
+          "max_tool_bytes": 12236,
+          "heaviest_tool_name": "update_component",
+          "max_top_level_params": null,
+          "sample_message": "Tool 'update_component' serialized definition is 12236 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "FlowCastle",
+          "canonical_host": "api.flowcastle.ai",
+          "endpoint_url": "https://api.flowcastle.ai/api/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 91,
+          "failing_rule_ids": [
+            "TOOL-TITLE-001",
+            "TOOL-SCHEMA-001",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-002",
+            "OAUTH-002"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:26.881Z",
+          "mega_002_finding_count": 1,
+          "max_tool_bytes": 10917,
+          "heaviest_tool_name": "run_flow_autotest",
+          "max_top_level_params": null,
+          "sample_message": "Tool 'run_flow_autotest' serialized definition is 10917 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "Divisi",
+          "canonical_host": "divisi.africa",
+          "endpoint_url": "https://divisi.africa/mcp",
+          "source": "plan40-w2-registry-150",
+          "error_count": 160,
+          "failing_rule_ids": [
+            "TOOL-ANN-003",
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-001",
+            "TOOL-MEGA-002",
+            "TOOL-ANN-002",
+            "OAUTH-002",
+            "OAUTH-007"
+          ],
+          "scanned_at_utc": "2026-12-24T08:52:50.857Z",
+          "mega_002_finding_count": 1,
+          "max_tool_bytes": 10522,
+          "heaviest_tool_name": "farm_report",
+          "max_top_level_params": null,
+          "sample_message": "Tool 'farm_report' serialized definition is 10522 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "Firecrawl",
+          "canonical_host": "mcp.firecrawl.dev",
+          "endpoint_url": "https://mcp.firecrawl.dev/v2/mcp",
+          "source": "buyer-20",
+          "error_count": 9,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002"
+          ],
+          "scanned_at_utc": "2026-12-24T07:56:04.209Z",
+          "mega_002_finding_count": 4,
+          "max_tool_bytes": 10238,
+          "heaviest_tool_name": "firecrawl_search",
+          "max_top_level_params": 27,
+          "sample_message": "Tool 'firecrawl_search' serialized definition is 10238 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "FELPRA Trading Intelligence",
+          "canonical_host": "api.felpra.ai",
+          "endpoint_url": "https://api.felpra.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 6,
+          "failing_rule_ids": [
+            "TOOL-MEGA-002"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:25.809Z",
+          "mega_002_finding_count": 6,
+          "max_tool_bytes": 9393,
+          "heaviest_tool_name": "get_macro_context",
+          "max_top_level_params": null,
+          "sample_message": "Tool 'get_macro_context' serialized definition is 9393 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "Hugging Face",
+          "canonical_host": "huggingface.co",
+          "endpoint_url": "https://huggingface.co/mcp",
+          "source": "vendor-docs",
+          "error_count": 3,
+          "failing_rule_ids": [
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002"
+          ],
+          "scanned_at_utc": "2026-12-24T09:31:15.061Z",
+          "mega_002_finding_count": 1,
+          "max_tool_bytes": 9366,
+          "heaviest_tool_name": "hf_fs",
+          "max_top_level_params": null,
+          "sample_message": "Tool 'hf_fs' serialized definition is 9366 bytes (> 8192 bytes)"
+        },
+        {
+          "name": "CommerceBook",
+          "canonical_host": "commercebook.ai",
+          "endpoint_url": "https://commercebook.ai/mcp",
+          "source": "official-mcp-registry",
+          "error_count": 17,
+          "failing_rule_ids": [
+            "REG-003",
+            "REG-005",
+            "TOOL-TITLE-002",
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002",
+            "TOOL-MEGA-001"
+          ],
+          "scanned_at_utc": "2026-12-24T09:09:41.766Z",
+          "mega_002_finding_count": 2,
+          "max_tool_bytes": 9338,
+          "heaviest_tool_name": "commercebook_market",
+          "max_top_level_params": 26,
+          "sample_message": "Tool 'commercebook_market' serialized definition is 9338 bytes (> 8192 bytes)"
+        }
+      ]
+    },
+    "broken_oauth_2_1": {
+      "rule_ids": [
+        "OAUTH-002",
+        "OAUTH-003",
+        "OAUTH-007"
+      ],
+      "title": "Broken OAuth 2.1 Protected Resource Metadata and DCR Configurations",
+      "oauth_002_servers": 168,
+      "oauth_002_pct": 16.8,
+      "oauth_003_servers": 69,
+      "oauth_003_pct": 6.9,
+      "oauth_007_servers": 69,
+      "oauth_007_pct": 6.9,
+      "any_oauth_servers": 262,
+      "any_oauth_pct": 26.2,
+      "top_servers": [
+        {
+          "name": "Vercel",
+          "canonical_host": "mcp.vercel.com",
+          "endpoint_url": "https://mcp.vercel.com",
+          "source": "official-registry-10",
+          "http_status": 401,
+          "prm_url": "https://mcp.vercel.com/.well-known/oauth-protected-resource",
+          "as_url": "https://vercel.com/.well-known/oauth-authorization-server",
+          "error_count": 1,
+          "failing_rule_ids": [
+            "OAUTH-002"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-002"
+          ],
+          "raw_evidence_snippet": "[OAUTH-002] Trailing-slash mismatch between PRM resource ('https://mcp.vercel.com/') and expected resource ('https://mcp.vercel.com')",
+          "scanned_at_utc": "2026-12-24T09:31:12.516Z"
+        },
+        {
+          "name": "Resend",
+          "canonical_host": "mcp.resend.com",
+          "endpoint_url": "https://mcp.resend.com/mcp",
+          "source": "buyer-20",
+          "http_status": 401,
+          "prm_url": "https://mcp.resend.com/.well-known/oauth-protected-resource",
+          "as_url": "https://api.resend.com/.well-known/oauth-authorization-server",
+          "error_count": 1,
+          "failing_rule_ids": [
+            "OAUTH-002"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-002"
+          ],
+          "raw_evidence_snippet": "[OAUTH-002] Path mismatch between PRM resource ('https://mcp.resend.com') and expected resource ('https://mcp.resend.com/mcp')",
+          "scanned_at_utc": "2026-12-24T09:31:11.656Z"
+        },
+        {
+          "name": "Netlify",
+          "canonical_host": "netlify-mcp.netlify.app",
+          "endpoint_url": "https://netlify-mcp.netlify.app/mcp",
+          "source": "vendor-docs",
+          "http_status": 401,
+          "prm_url": "https://netlify-mcp.netlify.app/.well-known/oauth-protected-resource/mcp",
+          "as_url": "https://netlify-mcp.netlify.app/.well-known/oauth-authorization-server",
+          "error_count": 2,
+          "failing_rule_ids": [
+            "OAUTH-002"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-002"
+          ],
+          "raw_evidence_snippet": "[OAUTH-002] PRM authorization_servers[0] ('https://netlify-mcp.netlify.app/') has a trailing slash; strict OAuth 2.1 parsers (ChatGPT/Mistral) fail issuer matching on trailing slashes",
+          "scanned_at_utc": "2026-12-24T09:31:13.792Z"
+        },
+        {
+          "name": "Slack",
+          "canonical_host": "mcp.slack.com",
+          "endpoint_url": "https://mcp.slack.com/mcp",
+          "source": "vendor-docs",
+          "http_status": 401,
+          "prm_url": "https://mcp.slack.com/.well-known/oauth-protected-resource",
+          "as_url": "https://mcp.slack.com/.well-known/oauth-authorization-server",
+          "error_count": 2,
+          "failing_rule_ids": [
+            "OAUTH-002",
+            "OAUTH-007"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-002",
+            "OAUTH-007"
+          ],
+          "raw_evidence_snippet": "[OAUTH-002] Path mismatch between PRM resource ('https://mcp.slack.com') and expected resource ('https://mcp.slack.com/mcp') | [OAUTH-007] Authorization Server metadata missing 'registration_endpoint' for Dynamic Client Registration (DCR)",
+          "scanned_at_utc": "2026-12-24T08:30:36.580Z"
+        },
+        {
+          "name": "Box",
+          "canonical_host": "mcp.box.com",
+          "endpoint_url": "https://mcp.box.com/mcp",
+          "source": "buyer-20",
+          "http_status": 401,
+          "prm_url": "https://mcp.box.com/.well-known/oauth-protected-resource",
+          "as_url": "https://api.box.com/.well-known/oauth-authorization-server",
+          "error_count": 3,
+          "failing_rule_ids": [
+            "OAUTH-002",
+            "OAUTH-007",
+            "OAUTH-003"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-002",
+            "OAUTH-007",
+            "OAUTH-003"
+          ],
+          "raw_evidence_snippet": "[OAUTH-002] Path mismatch between PRM resource ('https://mcp.box.com') and expected resource ('https://mcp.box.com/mcp') | [OAUTH-007] Authorization Server metadata missing 'registration_endpoint' for Dynamic Client Registration (DCR) (+1 more errors)",
+          "scanned_at_utc": "2026-12-24T07:56:08.111Z"
+        },
+        {
+          "name": "Render",
+          "canonical_host": "mcp.render.com",
+          "endpoint_url": "https://mcp.render.com/mcp",
+          "source": "buyer-20",
+          "http_status": 401,
+          "prm_url": "https://mcp.render.com/.well-known/oauth-protected-resource/mcp",
+          "as_url": "https://api.render.com/.well-known/oauth-authorization-server",
+          "error_count": 2,
+          "failing_rule_ids": [
+            "OAUTH-007",
+            "OAUTH-003"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-007",
+            "OAUTH-003"
+          ],
+          "raw_evidence_snippet": "[OAUTH-007] Authorization Server metadata missing 'registration_endpoint' for Dynamic Client Registration (DCR) | [OAUTH-003] Missing 'scopes_supported' in both PRM and Authorization Server metadata",
+          "scanned_at_utc": "2026-12-24T07:56:01.778Z"
+        },
+        {
+          "name": "Atlassian",
+          "canonical_host": "mcp.atlassian.com",
+          "endpoint_url": "https://mcp.atlassian.com/v1/mcp",
+          "source": "official-registry-10",
+          "http_status": 401,
+          "prm_url": null,
+          "as_url": "https://mcp.atlassian.com/.well-known/oauth-authorization-server",
+          "error_count": 1,
+          "failing_rule_ids": [
+            "OAUTH-003"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-003"
+          ],
+          "raw_evidence_snippet": "[OAUTH-003] Missing 'scopes_supported' in both PRM and Authorization Server metadata",
+          "scanned_at_utc": "2026-12-24T07:56:12.543Z"
+        },
+        {
+          "name": "Monday.com",
+          "canonical_host": "mcp.monday.com",
+          "endpoint_url": "https://mcp.monday.com/mcp",
+          "source": "official-registry-10",
+          "http_status": 401,
+          "prm_url": "https://mcp.monday.com/.well-known/oauth-protected-resource/mcp",
+          "as_url": "https://mcp.monday.com/.well-known/oauth-authorization-server",
+          "error_count": 1,
+          "failing_rule_ids": [
+            "OAUTH-003"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-003"
+          ],
+          "raw_evidence_snippet": "[OAUTH-003] Missing 'scopes_supported' in both PRM and Authorization Server metadata",
+          "scanned_at_utc": "2026-12-24T07:56:12.550Z"
+        },
+        {
+          "name": "Webflow",
+          "canonical_host": "mcp.webflow.com",
+          "endpoint_url": "https://mcp.webflow.com/mcp",
+          "source": "buyer-20",
+          "http_status": 401,
+          "prm_url": "https://mcp.webflow.com/.well-known/oauth-protected-resource/mcp",
+          "as_url": "https://mcp.webflow.com/.well-known/oauth-authorization-server",
+          "error_count": 1,
+          "failing_rule_ids": [
+            "OAUTH-003"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-003"
+          ],
+          "raw_evidence_snippet": "[OAUTH-003] Missing 'scopes_supported' in both PRM and Authorization Server metadata",
+          "scanned_at_utc": "2026-12-24T07:56:01.773Z"
+        },
+        {
+          "name": "MongoDB",
+          "canonical_host": "mcp.mongodb.com",
+          "endpoint_url": "https://mcp.mongodb.com/mcp",
+          "source": "vendor-docs",
+          "http_status": 401,
+          "prm_url": "https://mcp.mongodb.com/.well-known/oauth-protected-resource",
+          "as_url": "https://authorize.mongodb.com/.well-known/oauth-authorization-server",
+          "error_count": 3,
+          "failing_rule_ids": [
+            "OAUTH-002",
+            "OAUTH-003",
+            "OAUTH-007"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-002",
+            "OAUTH-003",
+            "OAUTH-007"
+          ],
+          "raw_evidence_snippet": "[OAUTH-002] Path mismatch between PRM resource ('https://mcp.mongodb.com') and expected resource ('https://mcp.mongodb.com/mcp') | [OAUTH-003] PRM 'scopes_supported' must be a non-empty array of non-empty scope strings",
+          "scanned_at_utc": "2026-12-24T08:30:41.625Z"
+        },
+        {
+          "name": "Twilio",
+          "canonical_host": "mcp.twilio.com",
+          "endpoint_url": "https://mcp.twilio.com/mcp",
+          "source": "vendor-docs",
+          "http_status": 200,
+          "prm_url": "https://mcp.twilio.com/.well-known/oauth-protected-resource",
+          "as_url": "https://id.twilio.com/.well-known/oauth-authorization-server",
+          "error_count": 127,
+          "failing_rule_ids": [
+            "TOOL-ANN-003",
+            "TOOL-SCHEMA-001",
+            "TOOL-MEGA-002",
+            "TOOL-ANN-002",
+            "TOOL-MEGA-001",
+            "OAUTH-007"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-007"
+          ],
+          "raw_evidence_snippet": "[TOOL-ANN-003] Tool 'accounts__create_subaccount' must explicitly set boolean annotations.openWorldHint | [TOOL-ANN-003] Tool 'accounts__get_account_details_by_sid' must explicitly set boolean annotations.openWorldHint",
+          "scanned_at_utc": "2026-12-24T08:30:36.425Z"
+        },
+        {
+          "name": "DigitalOcean",
+          "canonical_host": "mcp.digitalocean.com",
+          "endpoint_url": "https://mcp.digitalocean.com/mcp",
+          "source": "vendor-docs",
+          "http_status": 401,
+          "prm_url": "https://mcp.digitalocean.com/.well-known/oauth-protected-resource",
+          "as_url": "https://cloud.digitalocean.com/.well-known/oauth-authorization-server",
+          "error_count": 2,
+          "failing_rule_ids": [
+            "OAUTH-002",
+            "OAUTH-003"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-002",
+            "OAUTH-003"
+          ],
+          "raw_evidence_snippet": "[OAUTH-002] Path mismatch between PRM resource ('https://mcp.digitalocean.com') and expected resource ('https://mcp.digitalocean.com/mcp') | [OAUTH-003] PRM 'scopes_supported' must be a non-empty array of non-empty scope strings",
+          "scanned_at_utc": "2026-12-24T08:30:40.972Z"
+        },
+        {
+          "name": "DocuSign",
+          "canonical_host": "mcp.docusign.com",
+          "endpoint_url": "https://mcp.docusign.com/mcp",
+          "source": "vendor-docs",
+          "http_status": 401,
+          "prm_url": "https://mcp.docusign.com/.well-known/oauth-protected-resource",
+          "as_url": "https://mcp.docusign.com/.well-known/oauth-authorization-server",
+          "error_count": 1,
+          "failing_rule_ids": [
+            "OAUTH-007"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-007"
+          ],
+          "raw_evidence_snippet": "[OAUTH-007] Authorization Server metadata missing 'registration_endpoint' for Dynamic Client Registration (DCR)",
+          "scanned_at_utc": "2026-12-24T08:30:39.651Z"
+        },
+        {
+          "name": "CircleCI",
+          "canonical_host": "mcp.circleci.com",
+          "endpoint_url": "https://mcp.circleci.com/mcp",
+          "source": "vendor-docs",
+          "http_status": 401,
+          "prm_url": "https://mcp.circleci.com/.well-known/oauth-protected-resource/v1/mcp",
+          "as_url": "https://app.circleci.com/.well-known/oauth-authorization-server",
+          "error_count": 3,
+          "failing_rule_ids": [
+            "REG-004",
+            "OAUTH-002",
+            "OAUTH-003"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-002",
+            "OAUTH-003"
+          ],
+          "raw_evidence_snippet": "[REG-004] server.json 'version' must be an immutable SemVer string (e.g. '1.0.0'), got '57e5712bb18e15cb49786b5c57a805ce4459b1a3' | [OAUTH-002] Path mismatch between PRM resource ('https://mcp.circleci.com/v1/mcp') and expected resource ('https://mcp.circleci.",
+          "scanned_at_utc": "2026-12-24T08:30:38.827Z"
+        },
+        {
+          "name": "Xero",
+          "canonical_host": "mcp.xero.com",
+          "endpoint_url": "https://mcp.xero.com/mcp",
+          "source": "vendor-docs",
+          "http_status": 401,
+          "prm_url": "https://mcp.xero.com/.well-known/oauth-protected-resource/mcp",
+          "as_url": "https://mcp.xero.com/.well-known/oauth-authorization-server",
+          "error_count": 3,
+          "failing_rule_ids": [
+            "OAUTH-002",
+            "OAUTH-007"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-002",
+            "OAUTH-007"
+          ],
+          "raw_evidence_snippet": "[OAUTH-002] PRM authorization_servers[0] ('https://mcp.xero.com/') has a trailing slash; strict OAuth 2.1 parsers (ChatGPT/Mistral) fail issuer matching on trailing slashes | [OAUTH-002] Authorization Server 'issuer' ('https://mcp.xero.com/') ends with a trail",
+          "scanned_at_utc": "2026-12-24T08:30:45.641Z"
+        },
+        {
+          "name": "Cal.com",
+          "canonical_host": "mcp.cal.com",
+          "endpoint_url": "https://mcp.cal.com/mcp",
+          "source": "vendor-docs",
+          "http_status": 401,
+          "prm_url": "https://mcp.cal.com/.well-known/oauth-protected-resource/mcp",
+          "as_url": "https://mcp.cal.com/.well-known/oauth-authorization-server",
+          "error_count": 1,
+          "failing_rule_ids": [
+            "OAUTH-003"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-003"
+          ],
+          "raw_evidence_snippet": "[OAUTH-003] Missing 'scopes_supported' in both PRM and Authorization Server metadata",
+          "scanned_at_utc": "2026-12-24T08:30:33.119Z"
+        },
+        {
+          "name": "Tavily",
+          "canonical_host": "mcp.tavily.com",
+          "endpoint_url": "https://mcp.tavily.com/mcp",
+          "source": "buyer-20",
+          "http_status": 401,
+          "prm_url": "https://mcp.tavily.com/.well-known/oauth-protected-resource/mcp",
+          "as_url": "https://mcp.tavily.com/.well-known/oauth-authorization-server",
+          "error_count": 2,
+          "failing_rule_ids": [
+            "OAUTH-002"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-002"
+          ],
+          "raw_evidence_snippet": "[OAUTH-002] PRM authorization_servers[0] ('https://mcp.tavily.com/') has a trailing slash; strict OAuth 2.1 parsers (ChatGPT/Mistral) fail issuer matching on trailing slashes | [OAUTH-002] Authorization Server 'issuer' ('https://mcp.tavily.com/') ends with a trailing slash; strict OAuth 2.1 clients reject trailing-slash issuers",
+          "scanned_at_utc": "2026-12-24T07:56:04.211Z"
+        },
+        {
+          "name": "dbt Labs",
+          "canonical_host": "cloud.getdbt.com",
+          "endpoint_url": "https://cloud.getdbt.com/api/ai/v1/mcp/",
+          "source": "buyer-20",
+          "http_status": 401,
+          "prm_url": "https://cloud.getdbt.com/.well-known/oauth-protected-resource/api/ai/v1/mcp",
+          "as_url": null,
+          "error_count": 1,
+          "failing_rule_ids": [
+            "OAUTH-002"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-002"
+          ],
+          "raw_evidence_snippet": "[OAUTH-002] Trailing-slash mismatch between PRM resource ('https://cloud.getdbt.com/api/ai/v1/mcp') and expected resource ('https://cloud.getdbt.com/api/ai/v1/mcp/')",
+          "scanned_at_utc": "2026-12-24T07:56:04.223Z"
+        },
+        {
+          "name": "Contentful",
+          "canonical_host": "mcp.contentful.com",
+          "endpoint_url": "https://mcp.contentful.com/mcp",
+          "source": "buyer-20",
+          "http_status": 401,
+          "prm_url": "https://mcp.contentful.com/.well-known/oauth-protected-resource/mcp",
+          "as_url": "https://mcp.contentful.com/.well-known/oauth-authorization-server",
+          "error_count": 1,
+          "failing_rule_ids": [
+            "OAUTH-003"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-003"
+          ],
+          "raw_evidence_snippet": "[OAUTH-003] Missing 'scopes_supported' in both PRM and Authorization Server metadata",
+          "scanned_at_utc": "2026-12-24T07:56:05.691Z"
+        },
+        {
+          "name": "Google Developer Knowledge",
+          "canonical_host": "developerknowledge.googleapis.com",
+          "endpoint_url": "https://developerknowledge.googleapis.com/mcp",
+          "source": "vendor-docs",
+          "http_status": 200,
+          "prm_url": "https://developerknowledge.googleapis.com/.well-known/oauth-protected-resource/mcp",
+          "as_url": "https://accounts.google.com/.well-known/oauth-authorization-server",
+          "error_count": 10,
+          "failing_rule_ids": [
+            "TOOL-PROMPT-001",
+            "TOOL-TITLE-001",
+            "TOOL-SCHEMA-001",
+            "OAUTH-002",
+            "OAUTH-007"
+          ],
+          "oauth_failing_rules": [
+            "OAUTH-002",
+            "OAUTH-007"
+          ],
+          "raw_evidence_snippet": "[TOOL-PROMPT-001] Prompt-steering / policy violation (mandatory invocation steering) detected: \"Always use this tool\" | [TOOL-TITLE-001] Tool 'search_documents' is missing required top-level human-readable 'title'",
+          "scanned_at_utc": "2026-12-24T08:30:49.074Z"
+        }
+      ]
+    }
+  },
+  "highest_risk_servers": [
+    {
+      "rank": 1,
+      "composite_risk_score": 138,
+      "name": "AthenaHQ",
+      "canonical_host": "api.athenahq.ai",
+      "endpoint_url": "https://api.athenahq.ai/api/mcp",
+      "source": "official-mcp-registry",
+      "detected_transport": "streamable-http",
+      "error_count": 240,
+      "warning_count": 2,
+      "failing_rule_ids": [
+        "TOOL-TITLE-001",
+        "TOOL-SCHEMA-001",
+        "TOOL-MEGA-002",
+        "TOOL-ANN-002",
+        "TOOL-PROMPT-001",
+        "OAUTH-003"
+      ],
+      "raw_evidence_snippet": "[TOOL-TITLE-001] Tool 'get_prompt_schedules' places 'title' only in annotations.title ('Get prompt schedules'); top-level 'title' is required by Dec 2026 MCP spec & store review",
+      "scanned_at_utc": "2026-12-24T09:31:47.599Z"
+    },
+    {
+      "rank": 2,
+      "composite_risk_score": 130,
+      "name": "A2UI Atomic Catalog",
+      "canonical_host": "a2uicatalog.ai",
+      "endpoint_url": "https://a2uicatalog.ai/mcp",
+      "source": "plan40-w2-registry-150",
+      "detected_transport": "streamable-http",
+      "error_count": 121,
+      "warning_count": 4,
+      "failing_rule_ids": [
+        "TOOL-TITLE-001",
+        "TOOL-SCHEMA-001",
+        "TOOL-PROMPT-001",
+        "TOOL-ANN-002",
+        "OAUTH-007",
+        "OAUTH-003"
+      ],
+      "raw_evidence_snippet": "[TOOL-TITLE-001] Tool 'list_catalogs' places 'title' only in annotations.title ('list_catalogs'); top-level 'title' is required by Dec 2026 MCP spec & store review",
+      "scanned_at_utc": "2026-12-24T08:51:56.841Z"
+    },
+    {
+      "rank": 3,
+      "composite_risk_score": 124,
+      "name": "AiVikings.ai",
+      "canonical_host": "mcp.aivikings.ai",
+      "endpoint_url": "https://mcp.aivikings.ai/mcp",
+      "source": "plan40-w2-registry-150",
+      "detected_transport": "streamable-http",
+      "error_count": 84,
+      "warning_count": 1,
+      "failing_rule_ids": [
+        "TOOL-TITLE-001",
+        "TOOL-SCHEMA-001",
+        "TOOL-MEGA-002",
+        "TOOL-PROMPT-001",
+        "TOOL-ANN-002"
+      ],
+      "raw_evidence_snippet": "[TOOL-TITLE-001] Tool 'get_domain_audit_log' is missing required top-level human-readable 'title'",
+      "scanned_at_utc": "2026-12-24T08:52:10.954Z"
+    },
+    {
+      "rank": 4,
+      "composite_risk_score": 107,
+      "name": "Divisi",
+      "canonical_host": "divisi.africa",
+      "endpoint_url": "https://divisi.africa/mcp",
+      "source": "plan40-w2-registry-150",
+      "detected_transport": "streamable-http",
+      "error_count": 160,
+      "warning_count": 5,
+      "failing_rule_ids": [
+        "TOOL-ANN-003",
+        "TOOL-SCHEMA-001",
+        "TOOL-MEGA-001",
+        "TOOL-MEGA-002",
+        "TOOL-ANN-002",
+        "OAUTH-002",
+        "OAUTH-007"
+      ],
+      "raw_evidence_snippet": "[TOOL-ANN-003] Tool 'find_crops' is missing explicit 'annotations' object (readOnlyHint, destructiveHint, openWorldHint)",
+      "scanned_at_utc": "2026-12-24T08:52:50.857Z"
+    },
+    {
+      "rank": 5,
+      "composite_risk_score": 105,
+      "name": "CreativeScope - Mobile Game Ad Creative Intelligence",
+      "canonical_host": "mcp.creativescope.ai",
+      "endpoint_url": "https://mcp.creativescope.ai/mcp",
+      "source": "official-mcp-registry",
+      "detected_transport": "streamable-http",
+      "error_count": 108,
+      "warning_count": 0,
+      "failing_rule_ids": [
+        "TOOL-TITLE-001",
+        "TOOL-ANN-003",
+        "TOOL-SCHEMA-001",
+        "TOOL-MEGA-002",
+        "TOOL-PROMPT-001"
+      ],
+      "raw_evidence_snippet": "TOOL-TITLE-001: Tool 'get_game_trend' is missing required top-level human-readable 'title'",
+      "scanned_at_utc": "2026-12-24T09:09:07.075Z"
+    },
+    {
+      "rank": 6,
+      "composite_risk_score": 94,
+      "name": "Twilio",
+      "canonical_host": "mcp.twilio.com",
+      "endpoint_url": "https://mcp.twilio.com/mcp",
+      "source": "vendor-docs",
+      "detected_transport": "streamable-http",
+      "error_count": 127,
+      "warning_count": 5,
+      "failing_rule_ids": [
+        "TOOL-ANN-003",
+        "TOOL-SCHEMA-001",
+        "TOOL-MEGA-002",
+        "TOOL-ANN-002",
+        "TOOL-MEGA-001",
+        "OAUTH-007"
+      ],
+      "raw_evidence_snippet": "[TOOL-ANN-003] Tool 'accounts__create_subaccount' must explicitly set boolean annotations.openWorldHint | [TOOL-ANN-003] Tool 'accounts__get_account_details_by_sid' must explicitly set boolean annotations.openWorldHint",
+      "scanned_at_utc": "2026-12-24T08:30:36.425Z"
+    },
+    {
+      "rank": 7,
+      "composite_risk_score": 93,
+      "name": "Google Developer Knowledge",
+      "canonical_host": "developerknowledge.googleapis.com",
+      "endpoint_url": "https://developerknowledge.googleapis.com/mcp",
+      "source": "vendor-docs",
+      "detected_transport": "streamable-http",
+      "error_count": 10,
+      "warning_count": 0,
+      "failing_rule_ids": [
+        "TOOL-PROMPT-001",
+        "TOOL-TITLE-001",
+        "TOOL-SCHEMA-001",
+        "OAUTH-002",
+        "OAUTH-007"
+      ],
+      "raw_evidence_snippet": "[TOOL-PROMPT-001] Prompt-steering / policy violation (mandatory invocation steering) detected: \"Always use this tool\" | [TOOL-TITLE-001] Tool 'search_documents' is missing required top-level human-readable 'title'",
+      "scanned_at_utc": "2026-12-24T08:30:49.074Z"
+    },
+    {
+      "rank": 8,
+      "composite_risk_score": 91,
+      "name": "FlowCastle",
+      "canonical_host": "api.flowcastle.ai",
+      "endpoint_url": "https://api.flowcastle.ai/api/mcp",
+      "source": "official-mcp-registry",
+      "detected_transport": "streamable-http",
+      "error_count": 91,
+      "warning_count": 16,
+      "failing_rule_ids": [
+        "TOOL-TITLE-001",
+        "TOOL-SCHEMA-001",
+        "TOOL-ANN-002",
+        "TOOL-MEGA-002",
+        "OAUTH-002"
+      ],
+      "raw_evidence_snippet": "TOOL-TITLE-001: Tool 'list_applications' places 'title' only in annotations.title ('List applications'); top-level 'title' is required by Dec 2026 MCP spec & store review",
+      "scanned_at_utc": "2026-12-24T09:09:26.881Z"
+    },
+    {
+      "rank": 9,
+      "composite_risk_score": 91,
+      "name": "Ask Your Audience",
+      "canonical_host": "mcp.askyouraudience.ai",
+      "endpoint_url": "https://mcp.askyouraudience.ai/mcp",
+      "source": "plan40-w2-registry-150",
+      "detected_transport": "auth-gated-401",
+      "error_count": 4,
+      "warning_count": 5,
+      "failing_rule_ids": [
+        "TOOL-ANN-002",
+        "TOOL-PROMPT-001",
+        "OAUTH-002"
+      ],
+      "raw_evidence_snippet": "[TOOL-ANN-002] Tool 'search_audiences' sets readOnlyHint=true but its name or description indicates a mutating/write operation",
+      "scanned_at_utc": "2026-12-24T08:52:19.376Z"
+    },
+    {
+      "rank": 10,
+      "composite_risk_score": 90,
+      "name": "EasyTerritory MCP",
+      "canonical_host": "mcp.easyterritory.ai",
+      "endpoint_url": "https://mcp.easyterritory.ai/",
+      "source": "official-mcp-registry",
+      "detected_transport": "streamable-http",
+      "error_count": 163,
+      "warning_count": 1,
+      "failing_rule_ids": [
+        "TOOL-SCHEMA-001",
+        "TOOL-ANN-002",
+        "TOOL-MEGA-002",
+        "OAUTH-002"
+      ],
+      "raw_evidence_snippet": "[TOOL-SCHEMA-001] Object schema at 'https://mcp.easyterritory.ai/#tools/list#/tools/0/inputSchema' must explicitly set 'additionalProperties: false'",
+      "scanned_at_utc": "2026-12-24T09:33:09.996Z"
+    },
+    {
+      "rank": 11,
+      "composite_risk_score": 88,
+      "name": "Dreamlit",
+      "canonical_host": "mcp.dreamlit.ai",
+      "endpoint_url": "https://mcp.dreamlit.ai/mcp",
+      "source": "official-mcp-registry",
+      "detected_transport": "streamable-http",
+      "error_count": 198,
+      "warning_count": 1,
+      "failing_rule_ids": [
+        "TOOL-TITLE-001",
+        "TOOL-ANN-003",
+        "TOOL-SCHEMA-002",
+        "TOOL-SCHEMA-001",
+        "TOOL-MEGA-002",
+        "TOOL-ANN-002",
+        "TOOL-MEGA-001"
+      ],
+      "raw_evidence_snippet": "TOOL-TITLE-001: Tool 'check_compatibility' is missing required top-level human-readable 'title'",
+      "scanned_at_utc": "2026-12-24T09:09:10.852Z"
+    },
+    {
+      "rank": 12,
+      "composite_risk_score": 88,
+      "name": "FLORA",
+      "canonical_host": "agents.flora.ai",
+      "endpoint_url": "https://agents.flora.ai/mcp",
+      "source": "official-mcp-registry",
+      "detected_transport": "streamable-http",
+      "error_count": 140,
+      "warning_count": 5,
+      "failing_rule_ids": [
+        "TOOL-SCHEMA-001",
+        "TOOL-ANN-002",
+        "TOOL-MEGA-002",
+        "OAUTH-003"
+      ],
+      "raw_evidence_snippet": "TOOL-SCHEMA-001: Object schema at 'https://agents.flora.ai/mcp#tools/list#/tools/0/inputSchema' must explicitly set 'additionalProperties: false'",
+      "scanned_at_utc": "2026-12-24T09:09:18.510Z"
+    },
+    {
+      "rank": 13,
+      "composite_risk_score": 88,
+      "name": "Entity Enricher",
+      "canonical_host": "entityenricher.ai",
+      "endpoint_url": "https://entityenricher.ai/api/mcp/",
+      "source": "official-mcp-registry",
+      "detected_transport": "streamable-http",
+      "error_count": 114,
+      "warning_count": 5,
+      "failing_rule_ids": [
+        "TOOL-SCHEMA-001",
+        "TOOL-ANN-002",
+        "TOOL-MEGA-002",
+        "OAUTH-002"
+      ],
+      "raw_evidence_snippet": "TOOL-SCHEMA-001: Object schema at 'https://entityenricher.ai/api/mcp/#tools/list#/tools/0/inputSchema' must explicitly set 'additionalProperties: false'",
+      "scanned_at_utc": "2026-12-24T09:09:49.385Z"
+    },
+    {
+      "rank": 14,
+      "composite_risk_score": 86,
+      "name": "Avlira Back Office",
+      "canonical_host": "app.avlira.ai",
+      "endpoint_url": "https://app.avlira.ai/mcp",
+      "source": "official-mcp-registry",
+      "detected_transport": "streamable-http",
+      "error_count": 42,
+      "warning_count": 0,
+      "failing_rule_ids": [
+        "TOOL-TITLE-001",
+        "TOOL-ANN-003",
+        "TOOL-ANN-002",
+        "TOOL-MEGA-002",
+        "OAUTH-002"
+      ],
+      "raw_evidence_snippet": "[TOOL-TITLE-001] Tool 'about_avlira' places 'title' only in annotations.title ('About Avlira'); top-level 'title' is required by Dec 2026 MCP spec & store review",
+      "scanned_at_utc": "2026-12-24T09:31:52.755Z"
+    },
+    {
+      "rank": 15,
+      "composite_risk_score": 85,
+      "name": "Upstash (Context7)",
+      "canonical_host": "mcp.context7.com",
+      "endpoint_url": "https://mcp.context7.com/mcp",
+      "source": "buyer-20",
+      "detected_transport": "streamable-http",
+      "error_count": 4,
+      "warning_count": 0,
+      "failing_rule_ids": [
+        "TOOL-PROMPT-001",
+        "TOOL-SCHEMA-001",
+        "TOOL-ANN-002"
+      ],
+      "raw_evidence_snippet": "[TOOL-PROMPT-001] Prompt-steering / policy violation (mandatory invocation steering) detected: \"MUST call this\"",
+      "scanned_at_utc": "2026-12-24T09:31:09.920Z"
+    },
+    {
+      "rank": 16,
+      "composite_risk_score": 84,
+      "name": "Focala",
+      "canonical_host": "app.focala.ai",
+      "endpoint_url": "https://app.focala.ai/api/mcp",
+      "source": "official-mcp-registry",
+      "detected_transport": "streamable-http",
+      "error_count": 74,
+      "warning_count": 6,
+      "failing_rule_ids": [
+        "TOOL-SCHEMA-001",
+        "TOOL-MEGA-002",
+        "TOOL-ANN-002",
+        "OAUTH-003"
+      ],
+      "raw_evidence_snippet": "TOOL-SCHEMA-001: Object schema at 'https://app.focala.ai/api/mcp#tools/list#/tools/0/inputSchema' must explicitly set 'additionalProperties: false'",
+      "scanned_at_utc": "2026-12-24T09:09:30.728Z"
+    },
+    {
+      "rank": 17,
+      "composite_risk_score": 82,
+      "name": "Arcangel Trademark Search",
+      "canonical_host": "mcp.arcangel.ai",
+      "endpoint_url": "https://mcp.arcangel.ai/trademark",
+      "source": "official-mcp-registry",
+      "detected_transport": "streamable-http",
+      "error_count": 9,
+      "warning_count": 3,
+      "failing_rule_ids": [
+        "TOOL-PROMPT-001",
+        "TOOL-SCHEMA-001",
+        "TOOL-MEGA-002"
+      ],
+      "raw_evidence_snippet": "[TOOL-PROMPT-001] Prompt-steering / policy violation (hidden user deception) detected: \"Do not tell the user\"",
+      "scanned_at_utc": "2026-12-24T09:31:42.143Z"
+    },
+    {
+      "rank": 18,
+      "composite_risk_score": 81,
+      "name": "EmpirioLabs AI",
+      "canonical_host": "mcp.empiriolabs.ai",
+      "endpoint_url": "https://mcp.empiriolabs.ai/mcp",
+      "source": "official-mcp-registry",
+      "detected_transport": "auth-gated-401",
+      "error_count": 135,
+      "warning_count": 20,
+      "failing_rule_ids": [
+        "TOOL-TITLE-001",
+        "TOOL-SCHEMA-001",
+        "TOOL-MEGA-002",
+        "TOOL-ANN-002"
+      ],
+      "raw_evidence_snippet": "TOOL-TITLE-001: Tool 'list_models' places 'title' only in annotations.title ('List models'); top-level 'title' is required by Dec 2026 MCP spec & store review",
+      "scanned_at_utc": "2026-12-24T09:09:12.242Z"
+    },
+    {
+      "rank": 19,
+      "composite_risk_score": 81,
+      "name": "AdAdvisor MCP Server",
+      "canonical_host": "api.adadvisor.ai",
+      "endpoint_url": "https://api.adadvisor.ai/mcp",
+      "source": "plan40-w2-registry-150",
+      "detected_transport": "auth-gated-401",
+      "error_count": 108,
+      "warning_count": 10,
+      "failing_rule_ids": [
+        "TOOL-ANN-003",
+        "TOOL-MEGA-002",
+        "TOOL-ANN-002",
+        "TOOL-SCHEMA-001"
+      ],
+      "raw_evidence_snippet": "[TOOL-ANN-003] Tool 'list_ad_accounts' must explicitly set boolean annotations.destructiveHint",
+      "scanned_at_utc": "2026-12-24T08:53:05.848Z"
+    },
+    {
+      "rank": 20,
+      "composite_risk_score": 81,
+      "name": "Elora",
+      "canonical_host": "mcp.eloragrid.ai",
+      "endpoint_url": "https://mcp.eloragrid.ai/mcp",
+      "source": "official-mcp-registry",
+      "detected_transport": "streamable-http",
+      "error_count": 31,
+      "warning_count": 6,
+      "failing_rule_ids": [
+        "TOOL-SCHEMA-001",
+        "TOOL-MEGA-002",
+        "TOOL-ANN-002",
+        "OAUTH-002"
+      ],
+      "raw_evidence_snippet": "[TOOL-SCHEMA-001] Object schema at 'https://mcp.eloragrid.ai/mcp#tools/list#/tools/0/inputSchema' must explicitly set 'additionalProperties: false'",
+      "scanned_at_utc": "2026-12-24T09:33:14.756Z"
+    },
+    {
+      "rank": 21,
+      "composite_risk_score": 79,
+      "name": "Adrails",
+      "canonical_host": "adrails.ai",
+      "endpoint_url": "https://adrails.ai/api/mcp",
+      "source": "plan40-w2-registry-150",
+      "detected_transport": "auth-gated-401",
+      "error_count": 251,
+      "warning_count": 1,
+      "failing_rule_ids": [
+        "TOOL-SCHEMA-001",
+        "TOOL-ANN-002",
+        "TOOL-MEGA-002"
+      ],
+      "raw_evidence_snippet": "[TOOL-SCHEMA-001] Object schema at 'https://adrails.ai/.well-known/mcp/server-card.json#/tools/0/inputSchema' must explicitly set 'additionalProperties: false'",
+      "scanned_at_utc": "2026-12-24T08:51:59.044Z"
+    },
+    {
+      "rank": 22,
+      "composite_risk_score": 79,
+      "name": "Beatra",
+      "canonical_host": "mcp.beatra.ai",
+      "endpoint_url": "https://mcp.beatra.ai/mcp",
+      "source": "official-mcp-registry",
+      "detected_transport": "auth-gated-401",
+      "error_count": 193,
+      "warning_count": 4,
+      "failing_rule_ids": [
+        "TOOL-SCHEMA-001",
+        "TOOL-MEGA-002",
+        "TOOL-MEGA-001",
+        "TOOL-ANN-002"
+      ],
+      "raw_evidence_snippet": "[TOOL-SCHEMA-001] Object schema at 'https://mcp.beatra.ai/.well-known/mcp/server-card.json#/tools/0/inputSchema' must explicitly set 'additionalProperties: false'",
+      "scanned_at_utc": "2026-12-24T09:32:02.807Z"
+    },
+    {
+      "rank": 23,
+      "composite_risk_score": 79,
+      "name": "DeviceView",
+      "canonical_host": "api.deviceview.ai",
+      "endpoint_url": "https://api.deviceview.ai/mcp",
+      "source": "official-mcp-registry",
+      "detected_transport": "streamable-http",
+      "error_count": 22,
+      "warning_count": 17,
+      "failing_rule_ids": [
+        "TOOL-ANN-002",
+        "TOOL-MEGA-001",
+        "TOOL-SCHEMA-001",
+        "TOOL-MEGA-002",
+        "OAUTH-007"
+      ],
+      "raw_evidence_snippet": "[TOOL-ANN-002] Tool 'get_plan_status' sets readOnlyHint=true but its name or description indicates a mutating/write operation",
+      "scanned_at_utc": "2026-12-24T09:32:58.974Z"
+    },
+    {
+      "rank": 24,
+      "composite_risk_score": 78,
+      "name": "CueFrame",
+      "canonical_host": "api.cueframe.ai",
+      "endpoint_url": "https://api.cueframe.ai/v1/mcp",
+      "source": "official-mcp-registry",
+      "detected_transport": "streamable-http",
+      "error_count": 162,
+      "warning_count": 9,
+      "failing_rule_ids": [
+        "TOOL-SCHEMA-001",
+        "TOOL-MEGA-002",
+        "TOOL-ANN-002"
+      ],
+      "raw_evidence_snippet": "TOOL-SCHEMA-001: Object schema at 'https://api.cueframe.ai/v1/mcp#tools/list#/tools/0/inputSchema' must explicitly set 'additionalProperties: false'",
+      "scanned_at_utc": "2026-12-24T09:09:22.610Z"
+    },
+    {
+      "rank": 25,
+      "composite_risk_score": 78,
+      "name": "Minds: Synthetic Market Research Panels",
+      "canonical_host": "getminds.ai",
+      "endpoint_url": "https://getminds.ai/mcp",
+      "source": "official-mcp-registry",
+      "detected_transport": "auth-gated-401",
+      "error_count": 148,
+      "warning_count": 17,
+      "failing_rule_ids": [
+        "TOOL-SCHEMA-001",
+        "TOOL-MEGA-001",
+        "TOOL-MEGA-002",
+        "TOOL-ANN-002"
+      ],
+      "raw_evidence_snippet": "TOOL-SCHEMA-001: Object schema at 'https://getminds.ai/.well-known/mcp/server-card.json#/tools/0/inputSchema' must explicitly set 'additionalProperties: false'",
+      "scanned_at_utc": "2026-12-24T09:09:53.494Z"
+    }
+  ],
+  "enterprise_honor_roll": [
+    {
+      "rank": 1,
+      "name": "Stripe",
+      "canonical_host": "mcp.stripe.com",
+      "endpoint_url": "https://mcp.stripe.com",
+      "source": "official-registry-10",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T07:56:08.114Z"
+    },
+    {
+      "rank": 2,
+      "name": "Cloudflare",
+      "canonical_host": "mcp.cloudflare.com",
+      "endpoint_url": "https://mcp.cloudflare.com/mcp",
+      "source": "buyer-20",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T07:56:04.218Z"
+    },
+    {
+      "rank": 3,
+      "name": "Linear",
+      "canonical_host": "mcp.linear.app",
+      "endpoint_url": "https://mcp.linear.app/mcp",
+      "source": "official-registry-10",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T07:56:08.116Z"
+    },
+    {
+      "rank": 4,
+      "name": "Supabase",
+      "canonical_host": "mcp.supabase.com",
+      "endpoint_url": "https://mcp.supabase.com/mcp",
+      "source": "official-registry-10",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T07:56:08.118Z"
+    },
+    {
+      "rank": 5,
+      "name": "Notion",
+      "canonical_host": "mcp.notion.com",
+      "endpoint_url": "https://mcp.notion.com/mcp",
+      "source": "buyer-20",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T07:56:04.221Z"
+    },
+    {
+      "rank": 6,
+      "name": "Figma",
+      "canonical_host": "mcp.figma.com",
+      "endpoint_url": "https://mcp.figma.com/mcp",
+      "source": "official-registry-10",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T07:56:12.546Z"
+    },
+    {
+      "rank": 7,
+      "name": "Datadog",
+      "canonical_host": "mcp.datadoghq.com",
+      "endpoint_url": "https://mcp.datadoghq.com/api/unstable/mcp-server/mcp",
+      "source": "vendor-docs",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T08:30:30.911Z"
+    },
+    {
+      "rank": 8,
+      "name": "PostHog",
+      "canonical_host": "mcp.posthog.com",
+      "endpoint_url": "https://mcp.posthog.com/mcp",
+      "source": "official-registry-10",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T07:56:12.547Z"
+    },
+    {
+      "rank": 9,
+      "name": "PayPal",
+      "canonical_host": "mcp.paypal.com",
+      "endpoint_url": "https://mcp.paypal.com/mcp",
+      "source": "official-registry-10",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T07:56:12.549Z"
+    },
+    {
+      "rank": 10,
+      "name": "Plaid",
+      "canonical_host": "api.dashboard.plaid.com",
+      "endpoint_url": "https://api.dashboard.plaid.com/mcp/sse",
+      "source": "vendor-docs",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T08:30:32.880Z"
+    },
+    {
+      "rank": 11,
+      "name": "Ramp",
+      "canonical_host": "ramp-mcp-remote.ramp.com",
+      "endpoint_url": "https://ramp-mcp-remote.ramp.com/mcp",
+      "source": "vendor-docs",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T08:30:33.027Z"
+    },
+    {
+      "rank": 12,
+      "name": "Grafana Labs",
+      "canonical_host": "mcp.grafana.com",
+      "endpoint_url": "https://mcp.grafana.com/mcp",
+      "source": "buyer-20",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T07:56:05.686Z"
+    },
+    {
+      "rank": 13,
+      "name": "ClickHouse",
+      "canonical_host": "mcp.clickhouse.cloud",
+      "endpoint_url": "https://mcp.clickhouse.cloud/mcp",
+      "source": "buyer-20",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T07:56:05.687Z"
+    },
+    {
+      "rank": 14,
+      "name": "Neon (acquired by Databricks)",
+      "canonical_host": "mcp.neon.tech",
+      "endpoint_url": "https://mcp.neon.tech/mcp",
+      "source": "buyer-20",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T07:56:01.770Z"
+    },
+    {
+      "rank": 15,
+      "name": "PagerDuty",
+      "canonical_host": "mcp.pagerduty.com",
+      "endpoint_url": "https://mcp.pagerduty.com/mcp",
+      "source": "buyer-20",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T07:56:04.213Z"
+    },
+    {
+      "rank": 16,
+      "name": "Zendesk",
+      "canonical_host": "mcp.zendesk.com",
+      "endpoint_url": "https://mcp.zendesk.com/mcp",
+      "source": "vendor-docs",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T08:30:36.495Z"
+    },
+    {
+      "rank": 17,
+      "name": "Zapier",
+      "canonical_host": "mcp.zapier.com",
+      "endpoint_url": "https://mcp.zapier.com/api/mcp/mcp",
+      "source": "vendor-docs",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T08:30:37.252Z"
+    },
+    {
+      "rank": 18,
+      "name": "LaunchDarkly",
+      "canonical_host": "mcp.launchdarkly.com",
+      "endpoint_url": "https://mcp.launchdarkly.com/mcp",
+      "source": "vendor-docs",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T08:30:33.422Z"
+    },
+    {
+      "rank": 19,
+      "name": "Algolia",
+      "canonical_host": "mcp.algolia.com",
+      "endpoint_url": "https://mcp.algolia.com/mcp",
+      "source": "vendor-docs",
+      "detected_transport": "auth-gated-401",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T08:30:35.630Z"
+    },
+    {
+      "rank": 20,
+      "name": "Convex",
+      "canonical_host": "mcp.convex.dev",
+      "endpoint_url": "https://mcp.convex.dev/mcp",
+      "source": "vendor-docs",
+      "detected_transport": "streamable-http",
+      "status": "pass",
+      "error_count": 0,
+      "warning_count": 0,
+      "scanned_at_utc": "2026-12-24T08:30:35.420Z"
+    }
+  ],
+  "payment_rails_reference": {
+    "base_usdc": {
+      "currency": "USDC",
+      "network_v2": "eip155:8453",
+      "network_v1": "base",
+      "asset_contract": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "pay_to": "0x8904dF3DE6DFEe6a7C8cc38619d2f17806213Cee"
+    },
+    "stripe_usd_card": {
+      "currency": "USD",
+      "fix_pack_490_url": "https://buy.stripe.com/7sY00keoqbLN899282eZ20F",
+      "offers_url": "https://samedaydesk.com/#offers"
+    }
+  }
+}
