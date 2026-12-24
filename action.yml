@@ -30,6 +30,10 @@ inputs:
     description: "Fail the workflow if warnings are emitted (true/false)"
     required: false
     default: "false"
+  sarif-file:
+    description: "Optional path to write a SARIF 2.1.0 log of all findings for GitHub Code Scanning (upload it with github/codeql-action/upload-sarif@v3 to show results in the repository Security tab)"
+    required: false
+    default: ""
 
 outputs:
   passed:
@@ -44,6 +48,9 @@ outputs:
   report-path:
     description: "Path to the written JSON summary report"
     value: ${{ steps.gate.outputs.report-path }}
+  sarif-file:
+    description: "Path to the written SARIF 2.1.0 log (empty when the sarif-file input is not set)"
+    value: ${{ steps.gate.outputs.sarif-file }}
 
 runs:
   using: "composite"
@@ -58,6 +65,7 @@ runs:
         INPUT_STRICT: ${{ inputs.strict }}
         INPUT_FORMAT: ${{ inputs.format }}
         INPUT_FAIL_ON_WARN: ${{ inputs.fail-on-warn }}
+        INPUT_SARIF_FILE: ${{ inputs.sarif-file }}
         ACTION_PATH: ${{ github.action_path }}
       run: |
         set -euo pipefail
@@ -78,8 +86,12 @@ runs:
           local subcmd="$1"
           local target="$2"
           local out_json="$3"
+          local sarif_args=()
+          if [ -n "$INPUT_SARIF_FILE" ]; then
+            sarif_args=(--sarif-file "$REPORT_DIR/$subcmd.sarif")
+          fi
           set +e
-          node "$ACTION_PATH/bin/mcp-store-gate.mjs" "$subcmd" "$target" --format json --out "$out_json" "${FLAGS[@]}" >/dev/null
+          node "$ACTION_PATH/bin/mcp-store-gate.mjs" "$subcmd" "$target" --format json --out "$out_json" "${FLAGS[@]}" "${sarif_args[@]}" >/dev/null
           local rc=$?
           set -e
           if [ "$INPUT_FORMAT" = "text" ]; then
@@ -132,7 +144,7 @@ runs:
             .map((p) => JSON.parse(fs.readFileSync(p, "utf8")));
           const combined = {
             tool: "mcp-store-gate",
-            version: "0.1.0",
+            version: parts[0]?.version || "0.4.0",
             passed: Number(process.argv[3]) === 0,
             errors: Number(process.argv[4]),
             warnings: Number(process.argv[5]),
@@ -140,6 +152,25 @@ runs:
           };
           fs.writeFileSync(out, JSON.stringify(combined, null, 2) + "\n");
         ' "$REPORT_DIR" "$REPORT_PATH" "$OVERALL_EXIT" "$TOTAL_ERRORS" "$TOTAL_WARNINGS"
+
+        SARIF_OUT=""
+        if [ -n "$INPUT_SARIF_FILE" ]; then
+          SARIF_OUT="$INPUT_SARIF_FILE"
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import path from "node:path";
+            import { pathToFileURL } from "node:url";
+            const { formatSarif } = await import(pathToFileURL(process.env.ACTION_PATH + "/src/sarif.mjs").href);
+            const dir = process.argv[1];
+            const out = path.resolve(process.argv[2]);
+            const reports = ["check.json", "live.json", "semantic.json"]
+              .map((f) => path.join(dir, f))
+              .filter((p) => fs.existsSync(p))
+              .map((p) => JSON.parse(fs.readFileSync(p, "utf8")));
+            fs.mkdirSync(path.dirname(out), { recursive: true });
+            fs.writeFileSync(out, formatSarif(reports));
+          ' "$REPORT_DIR" "$SARIF_OUT"
+        fi
 
         PASSED="false"
         if [ "$OVERALL_EXIT" -eq 0 ]; then
@@ -151,6 +182,7 @@ runs:
           echo "errors=$TOTAL_ERRORS" >> "$GITHUB_OUTPUT"
           echo "warnings=$TOTAL_WARNINGS" >> "$GITHUB_OUTPUT"
           echo "report-path=$REPORT_PATH" >> "$GITHUB_OUTPUT"
+          echo "sarif-file=$SARIF_OUT" >> "$GITHUB_OUTPUT"
         fi
 
         exit "$OVERALL_EXIT"

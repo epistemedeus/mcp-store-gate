@@ -209,6 +209,17 @@ export function checkBundlePath(targetPath, { failOnWarn = false, requiredScopes
   return { findings, summary: summarizeFindings(findings, { failOnWarn }), context };
 }
 
+export { formatSarif, SARIF_RULE_CATALOG, SARIF_SCHEMA_URI, GUIDES_BASE_URI, toRelativeArtifactUri } from "./sarif.mjs";
+export {
+  generateOidcScaffold,
+  formatOidcScaffold,
+  buildServerJson,
+  buildPublishWorkflow,
+  validateNamespace,
+  validateMcpUrl,
+  SERVER_JSON_SCHEMA_2025_12_11,
+} from "./init-oidc.mjs";
+
 export {
   VERSION,
   checkServerJson,

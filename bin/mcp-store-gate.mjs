@@ -12,6 +12,9 @@ import {
   formatJsonReport,
   formatGithubAnnotations,
   generateRemediationPatches,
+  formatSarif,
+  generateOidcScaffold,
+  formatOidcScaffold,
   formatRemediationPatches,
   evaluateClientMatrix,
   formatClientMatrix,
@@ -23,15 +26,17 @@ Zero-dependency pre-submission gate for Claude Connectors, ChatGPT Apps,
 Official MCP Registry, Cursor, Cline, and HTTP-200 silent semantic failures.
 
 Usage:
-  mcp-store-gate check <path> [--format text|json] [--fail-on-warn] [--out <file>]
-  mcp-store-gate live <url> [--format text|json] [--timeout <ms>] [--no-mcp] [--fail-on-warn] [--out <file>]
+  mcp-store-gate check <path> [--format text|json|sarif] [--sarif-file <file>] [--fail-on-warn] [--out <file>]
+  mcp-store-gate live <url> [--format text|json|sarif] [--sarif-file <file>] [--timeout <ms>] [--no-mcp] [--fail-on-warn] [--out <file>]
   mcp-store-gate patch <url-or-file> [--format markdown|json|diff] [--timeout <ms>] [--no-mcp] [--out <file>]
   mcp-store-gate matrix <url-or-file> [--format text|markdown|json] [--timeout <ms>] [--no-mcp] [--fail-on-warn] [--out <file>]
-  mcp-store-gate semantic <spec.json> [--format text|json] [--fail-on-warn] [--out <file>]
+  mcp-store-gate semantic <spec.json> [--format text|json|sarif] [--sarif-file <file>] [--fail-on-warn] [--out <file>]
+  mcp-store-gate init-oidc --namespace io.github.<owner>/<slug> --mcp-url <https-url> [--dir <path>] [--version <semver>] [--title <title>] [--description <desc>] [--force] [--dry-run] [--format text|json]
   mcp-store-gate scaffold <tools.json> [--server <name>] [--out <file>]
 
 Options:
-  --format <fmt>          Output format (check/live/semantic: text|json; patch: markdown|json|diff; matrix: text|markdown|json)
+  --format <fmt>          Output format (check/live/semantic: text|json|sarif; patch: markdown|json|diff; matrix: text|markdown|json; init-oidc: text|json)
+  --sarif-file <file>     Also write a SARIF 2.1.0 log for GitHub Code Scanning (github/codeql-action/upload-sarif)
   --fail-on-warn          Exit 1 when warnings are present (also enabled by --strict)
   --strict                Alias for --fail-on-warn
   --out <file>            Write output to a file
@@ -39,6 +44,13 @@ Options:
   --no-mcp                Skip read-only JSON-RPC initialize + tools/list during live probe
   --server <name>         Server name for generated scaffold
   --required-scope <s>    Require a scope in OAuth scopes_supported (repeatable)
+  --namespace <ns>        init-oidc: Official MCP Registry name, io.github.<owner>/<slug>
+  --mcp-url <https-url>   init-oidc: public Streamable HTTP endpoint of the MCP server
+  --dir <path>            init-oidc: repository directory to write into (default: current directory)
+  --title <title>         init-oidc: human-readable server title
+  --description <desc>    init-oidc: server description (up to 100 characters)
+  --force                 init-oidc: overwrite existing generated files
+  --dry-run               init-oidc: print generated files without writing them
   --github-annotations    Emit GitHub Actions ::error::/::warning:: lines
   -v, --version           Show version number
   -h, --help              Show this help message
@@ -60,6 +72,15 @@ function parseArgs(argv) {
     server: "mcp-server",
     requiredScopes: [],
     githubAnnotations: process.env.GITHUB_ACTIONS === "true",
+    sarifFile: null,
+    namespace: undefined,
+    mcpUrl: undefined,
+    dir: undefined,
+    serverVersion: undefined,
+    title: undefined,
+    description: undefined,
+    force: false,
+    dryRun: false,
     help: false,
     version: false,
   };
@@ -68,6 +89,12 @@ function parseArgs(argv) {
     const a = argv[i];
     if (a === "-h" || a === "--help") {
       flags.help = true;
+    } else if (a === "--version" && argv.includes("init-oidc")) {
+      const value = argv[++i];
+      if (value === undefined) return { error: "--version requires a value for 'init-oidc'" };
+      flags.serverVersion = value;
+    } else if (a.startsWith("--version=") && argv.includes("init-oidc")) {
+      flags.serverVersion = a.slice("--version=".length);
     } else if (a === "-v" || a === "--version") {
       flags.version = true;
     } else if (a === "--fail-on-warn" || a === "--strict") {
@@ -80,6 +107,23 @@ function parseArgs(argv) {
       flags.format = argv[++i];
     } else if (a.startsWith("--format=")) {
       flags.format = a.slice("--format=".length);
+    } else if (a === "--sarif-file") {
+      flags.sarifFile = argv[++i];
+      if (!flags.sarifFile) return { error: "--sarif-file requires a file path" };
+    } else if (a.startsWith("--sarif-file=")) {
+      flags.sarifFile = a.slice("--sarif-file=".length);
+      if (!flags.sarifFile) return { error: "--sarif-file requires a file path" };
+    } else if (a === "--force") {
+      flags.force = true;
+    } else if (a === "--dry-run") {
+      flags.dryRun = true;
+    } else if (["--namespace", "--mcp-url", "--dir", "--title", "--description"].includes(a) || (a.startsWith("--namespace=") || a.startsWith("--mcp-url=") || a.startsWith("--dir=") || a.startsWith("--title=") || a.startsWith("--description="))) {
+      const eq = a.indexOf("=");
+      const name = eq === -1 ? a : a.slice(0, eq);
+      const value = eq === -1 ? argv[++i] : a.slice(eq + 1);
+      if (value === undefined) return { error: name + " requires a value" };
+      const key = { "--namespace": "namespace", "--mcp-url": "mcpUrl", "--dir": "dir", "--title": "title", "--description": "description" }[name];
+      flags[key] = value;
     } else if (a === "--out") {
       flags.out = argv[++i];
     } else if (a.startsWith("--out=")) {
@@ -120,13 +164,20 @@ function writeOut(output, outPath) {
 
 function emitReport({ findings, summary, target, observations, flags }) {
   const fmt = flags.format || "text";
-  const output = fmt === "json"
-    ? formatJsonReport({ findings, summary, target, observations })
-    : formatTextReport({ findings, summary, target });
+  const output = fmt === "sarif"
+    ? formatSarif({ findings, summary, target })
+    : fmt === "json"
+      ? formatJsonReport({ findings, summary, target, observations })
+      : formatTextReport({ findings, summary, target });
+
+  if (flags.sarifFile) {
+    fs.mkdirSync(path.dirname(path.resolve(flags.sarifFile)), { recursive: true });
+    fs.writeFileSync(flags.sarifFile, formatSarif({ findings, summary, target }), "utf8");
+  }
 
   writeOut(output, flags.out);
 
-  if (flags.githubAnnotations && fmt !== "json") {
+  if (flags.githubAnnotations && fmt !== "json" && fmt !== "sarif") {
     const ann = formatGithubAnnotations(findings);
     if (ann) process.stdout.write(ann);
   } else if (flags.githubAnnotations && fmt === "json") {
@@ -179,8 +230,8 @@ async function main() {
 
   if (cmd === "check") {
     const fmt = flags.format || "text";
-    if (fmt !== "text" && fmt !== "json") {
-      process.stderr.write(`Error: Unsupported --format '${fmt}' for 'check' (expected 'text' or 'json')\n`);
+    if (fmt !== "text" && fmt !== "json" && fmt !== "sarif") {
+      process.stderr.write(`Error: Unsupported --format '${fmt}' for 'check' (expected 'text', 'json', or 'sarif')\n`);
       process.exit(EXIT_CODES.USAGE_ERROR);
     }
     if (!target) {
@@ -198,8 +249,8 @@ async function main() {
 
   if (cmd === "semantic") {
     const fmt = flags.format || "text";
-    if (fmt !== "text" && fmt !== "json") {
-      process.stderr.write(`Error: Unsupported --format '${fmt}' for 'semantic' (expected 'text' or 'json')\n`);
+    if (fmt !== "text" && fmt !== "json" && fmt !== "sarif") {
+      process.stderr.write(`Error: Unsupported --format '${fmt}' for 'semantic' (expected 'text', 'json', or 'sarif')\n`);
       process.exit(EXIT_CODES.USAGE_ERROR);
     }
     if (!target) {
@@ -225,8 +276,8 @@ async function main() {
 
   if (cmd === "live") {
     const fmt = flags.format || "text";
-    if (fmt !== "text" && fmt !== "json") {
-      process.stderr.write(`Error: Unsupported --format '${fmt}' for 'live' (expected 'text' or 'json')\n`);
+    if (fmt !== "text" && fmt !== "json" && fmt !== "sarif") {
+      process.stderr.write(`Error: Unsupported --format '${fmt}' for 'live' (expected 'text', 'json', or 'sarif')\n`);
       process.exit(EXIT_CODES.USAGE_ERROR);
     }
     if (!target) {
@@ -267,7 +318,7 @@ async function main() {
 
   if (cmd === "matrix") {
     const fmt = flags.format || "text";
-    if (fmt !== "text" && fmt !== "markdown" && fmt !== "json") {
+    if (fmt !== "text" && fmt !== "markdown" && fmt !== "json" && fmt !== "sarif") {
       process.stderr.write(`Error: Unsupported --format '${fmt}' for 'matrix' (expected 'text', 'markdown', or 'json')\n`);
       process.exit(EXIT_CODES.USAGE_ERROR);
     }
@@ -284,6 +335,35 @@ async function main() {
     const output = formatClientMatrix(matrixResult, fmt);
     writeOut(output, flags.out);
     process.exit(matrixResult.summary.exitCode);
+  }
+
+  if (cmd === "init-oidc") {
+    const fmt = flags.format || "text";
+    if (fmt !== "text" && fmt !== "json") {
+      process.stderr.write(`Error: Unsupported --format '${fmt}' for 'init-oidc' (expected 'text' or 'json')\n`);
+      process.exit(EXIT_CODES.USAGE_ERROR);
+    }
+    if (target !== undefined) {
+      process.stderr.write(`Error: unexpected argument '${target}' for 'init-oidc'\n`);
+      process.exit(EXIT_CODES.USAGE_ERROR);
+    }
+    const result = generateOidcScaffold({
+      namespace: flags.namespace,
+      mcpUrl: flags.mcpUrl,
+      dir: flags.dir,
+      version: flags.serverVersion,
+      title: flags.title,
+      description: flags.description,
+      force: flags.force,
+      dryRun: flags.dryRun,
+    });
+    if (!result.ok) {
+      if (fmt === "json") process.stdout.write(formatOidcScaffold(result, "json"));
+      else process.stderr.write(formatOidcScaffold(result, "text"));
+      process.exit(EXIT_CODES.USAGE_ERROR);
+    }
+    process.stdout.write(formatOidcScaffold(result, fmt));
+    process.exit(EXIT_CODES.PASS);
   }
 
   if (cmd === "scaffold") {
