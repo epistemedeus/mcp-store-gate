@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/x402-digital-bundles",
+  "title": "x402 Digital Bundles",
+  "description": "Direct Base USDC x402 storefront for verified AI agent datasets, 25-CLI skill bundles, and Harbor 1.4 benchmark packs with instant ZIP delivery.",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://x402-digital-bundles-production.up.railway.app",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://x402-digital-bundles-production.up.railway.app/mcp"
+    }
+  ]
+}
