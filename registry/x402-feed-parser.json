@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/x402-feed-parser",
+  "title": "x402 Feed Parser",
+  "description": "Pay-per-call ($0.001 Base USDC x402) RSS, Atom, JSON Feed, XML Sitemap, and OpenGraph/JSON-LD parser.",
+  "version": "1.0.0",
+  "websiteUrl": "https://x402-feed-parser-production.up.railway.app",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://x402-feed-parser-production.up.railway.app/mcp"
+    }
+  ]
+}
