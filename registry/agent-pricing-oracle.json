@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/agent-pricing-oracle",
+  "description": "Live x402 and paid-agent API market pricing benchmarks and monetization gaps",
+  "version": "1.0.0",
+  "websiteUrl": "https://agent-pricing-oracle-production.up.railway.app",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agent-pricing-oracle-production.up.railway.app/mcp"
+    }
+  ]
+}

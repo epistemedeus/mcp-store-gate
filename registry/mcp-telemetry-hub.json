@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/mcp-telemetry-hub",
+  "description": "Privacy-safe agentic traffic attribution and funnel analytics for MCP servers",
+  "version": "1.0.0",
+  "websiteUrl": "https://mcp-telemetry-hub-production.up.railway.app",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp-telemetry-hub-production.up.railway.app/mcp"
+    }
+  ]
+}

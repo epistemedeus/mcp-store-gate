@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/agent-identity-checker",
+  "description": "Grade any domain on A2A, MCP, x402, JWKS, llms.txt, and OAuth PRM readiness",
+  "version": "1.0.0",
+  "websiteUrl": "https://agent-identity-checker-production.up.railway.app",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agent-identity-checker-production.up.railway.app/mcp"
+    }
+  ]
+}
