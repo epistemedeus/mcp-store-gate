@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/x402-webhook-signature-lab",
+  "title": "x402 Webhook Signature Lab",
+  "description": "Pay-per-call ($0.001 Base USDC x402) Stripe, GitHub, Slack, Svix, Shopify webhook verifier.",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://x402-webhook-signature-lab-production.up.railway.app",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://x402-webhook-signature-lab-production.up.railway.app/mcp"
+    }
+  ]
+}
