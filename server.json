@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.epistemedeus/storegate-live-api",
   "description": "Live MCP audit for Claude Connectors, ChatGPT Apps, Registry, and HTTP 200 failures.",
-  "version": "0.3.0",
-  "websiteUrl": "https://storegate-live-api-production.up.railway.app",
+  "version": "0.3.1",
+  "websiteUrl": "https://storegate.samedaydesk.com",
   "repository": {
     "url": "https://github.com/epistemedeus/mcp-store-gate",
     "source": "github"
@@ -11,7 +11,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://storegate-live-api-production.up.railway.app/mcp"
+      "url": "https://storegate.samedaydesk.com/mcp"
     }
   ]
 }
