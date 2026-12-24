@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/x402-http-sec-grader",
+  "title": "x402 HTTP Security Grader",
+  "description": "Pay-per-call ($0.001 Base USDC x402) HTTP security header, TLS, HSTS, and CSP grader.",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "websiteUrl": "https://x402-http-sec-grader-production.up.railway.app",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://x402-http-sec-grader-production.up.railway.app/mcp"
+    }
+  ]
+}
