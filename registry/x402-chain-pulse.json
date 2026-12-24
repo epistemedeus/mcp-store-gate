@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/x402-chain-pulse",
+  "title": "x402 Chain Pulse",
+  "description": "Pay-per-call ($0.001 Base USDC x402) multi-chain EVM gas prices, block numbers, and USDC balances.",
+  "version": "1.0.0",
+  "websiteUrl": "https://x402-chain-pulse-production.up.railway.app",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://x402-chain-pulse-production.up.railway.app/mcp"
+    }
+  ]
+}
