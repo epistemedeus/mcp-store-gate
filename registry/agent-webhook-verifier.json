@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/agent-webhook-verifier",
+  "description": "Verify Stripe, GitHub, x402, and Ed25519 webhooks with signed audit proofs",
+  "version": "1.0.0",
+  "websiteUrl": "https://agent-webhook-verifier-production.up.railway.app",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agent-webhook-verifier-production.up.railway.app/mcp"
+    }
+  ]
+}

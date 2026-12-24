@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/agent-bench-hub",
+  "description": "Harbor 1.4 HTTP 200 silent semantic failure benchmark and leaderboard",
+  "version": "1.0.0",
+  "websiteUrl": "https://agent-bench-hub-production.up.railway.app",
+  "repository": {
+    "url": "https://github.com/epistemedeus/agent-semantic-bench",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://agent-bench-hub-production.up.railway.app/mcp"
+    }
+  ]
+}
