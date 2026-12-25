@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.epistemedeus/x402-bazaar-doctor",
   "description": "Audit live x402 paid APIs for PayAI and CDP Bazaar listing defects",
-  "version": "1.0.0",
-  "websiteUrl": "https://x402-bazaar-doctor-production.up.railway.app",
+  "version": "1.0.1",
+  "websiteUrl": "https://doctor.samedaydesk.com",
   "repository": {
     "url": "https://github.com/epistemedeus/mcp-store-gate",
     "source": "github"
@@ -11,7 +11,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://x402-bazaar-doctor-production.up.railway.app/mcp"
+      "url": "https://doctor.samedaydesk.com/mcp"
     }
   ]
 }

@@ -3,8 +3,8 @@
   "name": "io.github.epistemedeus/mcp-schema-fixer",
   "title": "MCP Schema Fixer",
   "description": "Auto-repairs MCP tools/list schemas, annotations, OAuth PRM trailing slashes, and prompt hazards.",
-  "version": "1.0.0",
-  "websiteUrl": "https://mcp-schema-fixer-production.up.railway.app",
+  "version": "1.0.1",
+  "websiteUrl": "https://fixer.samedaydesk.com",
   "repository": {
     "url": "https://github.com/epistemedeus/mcp-store-gate",
     "source": "github"
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://mcp-schema-fixer-production.up.railway.app/mcp"
+      "url": "https://fixer.samedaydesk.com/mcp"
     }
   ]
 }
