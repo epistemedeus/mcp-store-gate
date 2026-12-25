@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/agent-spec-diff",
+  "description": "Semantic OpenAPI and MCP schema diff engine with breaking-change detection and x402 drift watches",
+  "version": "1.0.1",
+  "websiteUrl": "https://diff.samedaydesk.com",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://diff.samedaydesk.com/mcp"
+    }
+  ]
+}

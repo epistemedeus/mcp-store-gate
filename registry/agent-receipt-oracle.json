@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.epistemedeus/agent-receipt-oracle",
+  "description": "Ed25519 cryptographic delivery verification and signed batch receipts for autonomous agents",
+  "version": "1.0.1",
+  "websiteUrl": "https://receipt.samedaydesk.com",
+  "repository": {
+    "url": "https://github.com/epistemedeus/mcp-store-gate",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://receipt.samedaydesk.com/mcp"
+    }
+  ]
+}
