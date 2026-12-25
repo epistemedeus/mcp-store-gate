@@ -7,12 +7,12 @@
     "url": "https://github.com/epistemedeus/mcp-store-gate",
     "source": "github"
   },
-  "version": "1.0.0",
-  "websiteUrl": "https://x402-openapi-mcp-converter-production.up.railway.app",
+  "version": "1.0.1",
+  "websiteUrl": "https://openapi.samedaydesk.com",
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://x402-openapi-mcp-converter-production.up.railway.app/mcp"
+      "url": "https://openapi.samedaydesk.com/mcp"
     }
   ]
 }

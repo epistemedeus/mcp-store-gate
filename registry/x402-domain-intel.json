@@ -3,8 +3,8 @@
   "name": "io.github.epistemedeus/x402-domain-intel",
   "title": "x402 Domain Intel",
   "description": "Pay-per-call ($0.001 Base USDC x402) live DNS, SPF/DMARC, TLS certificate, and RDAP domain intel.",
-  "version": "1.0.0",
-  "websiteUrl": "https://x402-domain-intel-production.up.railway.app",
+  "version": "1.0.1",
+  "websiteUrl": "https://domain.samedaydesk.com",
   "repository": {
     "url": "https://github.com/epistemedeus/mcp-store-gate",
     "source": "github"
@@ -12,7 +12,7 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://x402-domain-intel-production.up.railway.app/mcp"
+      "url": "https://domain.samedaydesk.com/mcp"
     }
   ]
 }
