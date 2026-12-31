@@ -1,4 +1,6 @@
 # mcp-store-gate
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-epistemedeus-mcp-store-gate-017ebecb/badge.svg)](https://www.tensorblock.co/mcp/servers/github-epistemedeus-mcp-store-gate-017ebecb)
+
 
 Zero-dependency Node.js 22 CLI, library, and GitHub Action that checks an MCP server against the Claude Connectors, ChatGPT Apps, Official MCP Registry, Cursor, and Cline submission gates, and catches HTTP-200 silent semantic failures, before review.
 
